@@ -7,7 +7,7 @@ import QRCode from 'qrcode';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import raw from './data.json';
 import packageInfo from '../package.json';
-import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,calendar,defaults,repairSettings,amsterdamUTC} from './core';
+import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
 import {laad,bewaar as bewaarOpslag,leesReserve,terugzetten,type Geladen} from './opslag';
 import {Nieuw,nieuwTonen} from './nieuw';
 import {services,viewingAccess,accessLabels,tvPerSport,providerLine,viewingOptions} from './viewing';
@@ -95,9 +95,8 @@ function BaanBron({event}:{event:Event}){
 const sessieNaam=(t:string)=>{const m=t.match(/vrije training\s*(\d)/i);return m?'Training '+m[1]:/sprint/i.test(t)?'Sprint':/kwalificatie/i.test(t)?'Kwalificatie':'Race'};
 const sessieCode=(t:string)=>{const m=t.match(/vrije training\s*(\d)/i);return m?'VT'+m[1]:/sprint/i.test(t)?'SPR':/kwalificatie/i.test(t)?'KWA':'RACE'};
 function Weekend({event,list,now,onSelect}:{event:Event;list:Event[];now:number;onSelect:(e:Event)=>void}){
- const key=circuitKey(event);if(!key)return null;const dag=(d:string)=>Date.parse(d+'T12:00:00Z')/864e5,d0=dag(event.start);
- // Alleen sessies van hetzelfde raceweekend: dezelfde baan staat ook in andere jaren op de kalender.
- const ses=sortEvents(list.filter(e=>circuitKey(e)===key&&Math.abs(dag(e.start)-d0)<=3));if(ses.length<2)return null;
+ const key=circuitKey(event);if(!key)return null;
+ const ses=sortEvents(list.filter(e=>circuitKey(e)===key&&zelfdeWeekend(event,e)));if(ses.length<2)return null;
  return <div className="weekend"><h3>Raceweekend volgens de kalender</h3><ol>{ses.map(s=>{const past=!!s.iso&&Date.parse(s.iso)<now;return <li key={s.id}><button className={(past?'voorbij ':'')+(s.id===event.id?'deze':'')} onClick={()=>onSelect(s)} aria-label={s.title+', '+label(s.start,{weekday:'long'})+(s.iso?' '+time(s.iso):'')+(past?', geplande start voorbij':'')}><b>{sessieNaam(s.title)}</b><span>{label(s.start,{weekday:'short'})} {s.iso?time(s.iso):''}</span></button></li>})}</ol></div>;
 }
 
@@ -142,7 +141,8 @@ function App(){
  const filtered=sortEvents(events.filter(e=>(page!=='Vandaag'||accessFilter==='all'||access(e)===accessFilter)&&p.sports.includes(e.sport)&&(sportFilter==='all'||e.sport===sportFilter)&&!e.tags.some(t=>p.excluded.includes(e.sport+':'+t))&&(e.title+' '+e.venue+' '+sportOf(e.sport)?.name).toLowerCase().includes(search.toLowerCase())));
  const today=day(),todayEvents=filtered.filter(e=>occurs(e,today)).sort((a,b)=>(a.iso||'').localeCompare(b.iso||''));
  const soon=filtered.filter(e=>e.start>today).slice(0,10),onToday=todayEvents.filter(e=>e.status!=='cancelled');
- const kan=(e:Event)=>sportFilter===e.sport||uitgelichtAan(e.sport),heroVandaag=onToday.filter(kan),heroLater=filtered.filter(kan);
+ // Uitgelicht toont alleen wat nog komt of nu bezig is (geschatte eindtijd nog niet voorbij).
+ const kan=(e:Event)=>(sportFilter===e.sport||uitgelichtAan(e.sport))&&!afgelopen(e,now,today),heroVandaag=onToday.filter(kan),heroLater=filtered.filter(kan);
  const hero=heroVandaag.find(e=>e.highlight&&e.iso)||heroVandaag.find(e=>e.iso&&Date.parse(e.iso)>now)||heroVandaag.find(e=>e.iso&&e.broadcast)||heroVandaag.find(e=>e.iso)||heroVandaag[0]||heroLater.find(e=>e.start>today&&e.iso&&e.broadcast&&e.status!=='cancelled')||heroLater.find(e=>e.start>today);
  const upcomingToday=todayEvents.filter(e=>e.iso&&Date.parse(e.iso)>now&&e.status!=='cancelled');
  const summary=todayEvents.length?(todayEvents.length===1?'Eén sportmoment':todayEvents.length+' sportmomenten')+' vandaag.'+(upcomingToday[0]?' De volgende geplande start is om '+time(upcomingToday[0].iso!)+'.':todayEvents.some(e=>e.iso)?' Alle geplande starttijden van vandaag zijn voorbij.':''):'Vandaag staat er niets in jullie selectie.';
@@ -208,12 +208,12 @@ function App(){
  {page==='Vandaag'&&<>
   <header className="paginakop vandaag"><svg className="hallijnen" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><Hallijnen/></svg><h1>Vandaag en verder</h1><p><b>{cap(label(today,{weekday:'long',day:'numeric',month:'long'}))}.</b> {summary}</p></header>
   <div className="weekstrook" role="group" aria-label="Kies een dag">{Array.from({length:7},(_,i)=>addDays(today,i)).map(d=>{const ids=[...new Set(filtered.filter(e=>occurs(e,d)&&e.status!=='cancelled').map(e=>e.sport))];return <button key={d} aria-pressed={dag===d} aria-label={(d===today?'Vandaag':cap(label(d,{weekday:'long',day:'numeric',month:'long'})))+', '+(ids.length?ids.map(id=>sportOf(id).name).join(', '):'geen sport')} onClick={()=>{setDag(d);setOpenVandaag(n=>n+1);setTimeout(()=>document.getElementById('vak-vandaag')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),30)}}><span>{d===today?'Vand.':label(d,{weekday:'short'})}</span><b>{Number(d.slice(-2))}</b><span className="stippen">{ids.slice(0,4).map(id=><i key={id} style={{background:vloer(id).accent}}/>)}</span></button>})}</div>
-  <Vak id="uit" titel="Uitgelicht" sub={hero?kort(hero.title)+(hero.iso?', '+time(hero.iso):''):undefined}>{hero?(()=>{const groot=veldAan(hero.sport),key=circuitKey(hero),ses=key?sortEvents(filtered.filter(e=>circuitKey(e)===key)):[],plaat=hero.iso?time(hero.iso):label(hero.start,{day:'numeric',month:'short'});
+  <Vak id="uit" titel="Uitgelicht" sub={hero?kort(hero.title)+(hero.iso?', '+time(hero.iso):''):undefined}>{hero?(()=>{const groot=veldAan(hero.sport),key=circuitKey(hero),weekend=key?sortEvents(filtered.filter(e=>circuitKey(e)===key&&zelfdeWeekend(hero,e))):[],ses=weekend.filter(e=>!afgelopen(e,now,today)),plaat=hero.iso?time(hero.iso):label(hero.start,{day:'numeric',month:'short'});
    const pauze=<button className="pauze" aria-pressed={!beweeg} aria-label={beweeg?'Zet beweging stil':'Laat bewegen'} onClick={()=>setBeweeg(!beweeg)}>{beweeg?<Pause size={14}/>:<Play size={14}/>}</button>;
    const onder=<><div className="tv-onder">{hero.iso&&hero.status!=='cancelled'?<Aftellen iso={hero.iso}/>:<p className="aftellen">{wanneer(hero,today)}</p>}<button className="knop vol" onClick={()=>setSelected(hero)}>Details</button>{bewaar(hero)}</div>
     {(hero.desc||access(hero)==='unset'||weergave.feiten||opRechten(hero))&&<div className="tv-meer">{opRechten(hero)&&<p>Zender volgens de uitzendrechten; de uitzending zelf is niet afzonderlijk gecontroleerd.</p>}{access(hero)==='unset'&&badge(hero,true)}{hero.desc&&<p>{hero.desc}</p>}{weergave.feiten&&<Weetje sport={hero.sport}/>}</div>}</>;
    const balk=<div className="tv-balk3"><span className="tv-tijd">{plaat}</span><span className="tv-naam"><b id="uit-titel">{kort(hero.title)}</b><small>{hero.start===hero.end?cap(label(hero.start,{weekday:'long',day:'numeric',month:'long'})):wanneer(hero,today)}{hero.iso?'':hero.start===hero.end?', tijd volgt':''}</small></span></div>;
-   return groot&&ses.length>1?<section className="tv tv8" style={kleur(hero.sport)} aria-labelledby="uit-titel">
+   return groot&&weekend.length>1?<section className="tv tv8" style={kleur(hero.sport)} aria-labelledby="uit-titel">
      <div className="tv8-kop"><span className="tv-bug">{sportOf(hero.sport).name}</span><b id="uit-titel">{circuits[key!].name}</b>{zender(hero)}</div>
      <div className="tv8-rij"><ol className="toren">{ses.map((x,i)=><li key={x.id}><button className={(x.id===hero.id?'deze ':'')+(x.iso&&Date.parse(x.iso)<now?'was':'')} onClick={()=>setSelected(x)} aria-label={x.title+', '+label(x.start,{weekday:'long'})+(x.iso?' '+time(x.iso):'')}><i>{i+1}</i><b>{sessieCode(x.title)}</b><span>{label(x.start,{weekday:'short'})}</span><em>{x.iso?time(x.iso):''}</em></button></li>)}</ol>
       <div className="tv8-veld"><button className="uit-open" onClick={()=>setSelected(hero)} aria-label={'Bekijk het circuit van '+hero.title}><Veld sport={hero.sport} event={hero} play={play} className={hero.sport==='f1'?undefined:'kaal'}/></button>{pauze}</div></div>{onder}</section>

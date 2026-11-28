@@ -24,6 +24,10 @@ export function amsterdamUTC(local:string){
 const esc=(s:string)=>s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 const stamp=(s:string)=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
 function fold(s:string){let result='',line='',bytes=0;for(const c of s){const size=new TextEncoder().encode(c).length;if(bytes+size>75){result+=line+'\r\n';line=' ';bytes=1}line+=c;bytes+=size}return result+line}
+/** Afgelopen: geschatte eindtijd (start plus duur) voorbij; zonder tijd pas na de laatste dag. */
+export function afgelopen(e:Event,now:number,today=day(new Date(now))){return e.iso?Date.parse(e.iso)+duur(e).uren*36e5<=now:e.end<today}
+/** Sessies van hetzelfde raceweekend: zelfde baan en hooguit drie dagen verschil. Dezelfde baan staat ook in andere jaren op de kalender. */
+export function zelfdeWeekend(e:Event,x:Event){const d=(s:string)=>Date.parse(s+'T12:00:00Z')/864e5;return Math.abs(d(x.start)-d(e.start))<=3}
 export type Reminder={mode:'none'|'60'|'15'|'0'|'custom';at?:string};
 /** Duur van een sessie in uren voor de agenda. Uit de kalender als die er is, anders een ruwe schatting per soort sessie. */
 export function duur(e:Pick<Event,'sport'|'tags'|'duration'>):{uren:number;geschat:boolean}{

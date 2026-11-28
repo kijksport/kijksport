@@ -255,6 +255,11 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.3 (test)
+
+- Bug (melding maker 28 nov): Uitgelicht toonde afgelopen evenementen. Een evenement telt als afgelopen als start plus duur (`duur()`, de schatting van de agenda-export) voorbij is; zonder tijd na de laatste dag (`afgelopen()` in core.ts). Uitgelicht kiest alleen uit wat nog komt of bezig is.
+- Bug: het sessierijtje (toren) bij Uitgelicht nam ook sessies van hetzelfde circuit in een ander jaar mee (Qatar 2026 met het sprintweekend van 2027). Nu dezelfde regel als in de details (`zelfdeWeekend()`, hooguit 3 dagen verschil). In de toren staan alleen sessies die nog komen; in de details blijft het hele weekend zichtbaar, met afgelopen sessies gestreept.
+
 ## KijkSport 1.8.2
 
 - F1 (keuze maker 28 nov): lichtspoor vervangen door een rode stip (SMIL animateMotion, 9 s per ronde). In de eerste ronde onthullen de sectoren zich achter de stip (stroke-dashoffset per sector, zelfde tijdlijn); daarna rijdt de stip door en blijven de sectoren staan. In tegels één ronde. Zonder beweging: stip stil op de start/finish, sectoren direct zichtbaar. Omdat alles nu SMIL is, pauzeert pauseAnimations de beweging buiten beeld ook echt.

@@ -18,3 +18,16 @@ test('agenda: wedstrijd met eindtijd, meerdaags als vrije hele dag',async()=>{
  assert.match(ics,/DTSTART;VALUE=DATE:20270118\r\nDTEND;VALUE=DATE:20270201\r\nTRANSP:TRANSPARENT/);
  assert.match(ics,/TRIGGER:-PT60M/);assert.match(ics,/geschat \(ongeveer 2 uur\)/);
 });
+
+test('Uitgelicht: afgelopen volgens geschatte eindtijd, raceweekend zonder ander jaar',async()=>{
+ const {afgelopen,zelfdeWeekend}=await import('../src/core.ts');
+ const base={source:'https://x',desc:'',venue:'',highlight:false,status:'time' as const,checked:null,broadcast:null,sport:'f1'};
+ const kwali={...base,id:'q',title:'Kwalificatie',start:'2026-11-28',end:'2026-11-28',iso:'2026-11-28T18:00:00.000Z',tags:['qualifying']};
+ const race={...base,id:'r',title:'Race',start:'2026-11-29',end:'2026-11-29',iso:'2026-11-29T16:00:00.000Z',tags:['race']};
+ const later={...base,id:'s',title:'Sprintweekend',start:'2027-12-03',end:'2027-12-05',iso:null,tags:['weekend']};
+ assert.ok(!afgelopen(kwali,Date.parse('2026-11-28T18:30:00Z')));// nog bezig
+ assert.ok(afgelopen(kwali,Date.parse('2026-11-28T19:18:00Z')));
+ assert.ok(!afgelopen(race,Date.parse('2026-11-29T17:30:00Z')));assert.ok(afgelopen(race,Date.parse('2026-11-29T18:00:00Z')));
+ assert.ok(!afgelopen(later,Date.parse('2027-12-05T22:00:00Z')));assert.ok(afgelopen(later,Date.parse('2027-12-05T23:30:00Z')));
+ assert.ok(zelfdeWeekend(race,kwali));assert.ok(!zelfdeWeekend(race,later));
+});

@@ -8,6 +8,8 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.8.3',punten:[
+  {icoon:CalendarClock,kleur:'var(--focus)',titel:'Uitgelicht kijkt vooruit',tekst:'Wat al voorbij is, staat niet meer bij Uitgelicht. Ook in het rijtje sessies van een raceweekend zie je alleen wat nog komt.'}]},
  {versie:'1.8.2',punten:[
   {icoon:Flag,kleur:'var(--rood)',titel:'Rode stip over het circuit',tekst:'Bij Formule 1 rijdt een rode stip rondjes. In de eerste ronde kleuren de sectoren achter de stip in.'},
   {icoon:Sparkles,kleur:'var(--focus)',titel:'Shorttrack zoals in het echt',tekst:'De schaatsers starten naast elkaar op de lijn, gaan daarna achter elkaar rijden en schaatsen tegen de klok in.'}]},
