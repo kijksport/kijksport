@@ -441,3 +441,21 @@ dialog.nieuw::backdrop{background:rgba(6,14,12,.6)}
 .g-tegel{display:block;width:112px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#26323c}
 .g-tegel .veld{width:100%;height:100%}
 .vlag-sterkte span{display:grid}.vlag-sterkte small{color:var(--sub);font-variant-numeric:tabular-nums}.vlag-sterkte input{width:46%;accent-color:var(--accent)}
+/* Meld iets (1.8.4) */
+.melden .keuzerij{margin:0 0 14px}
+.melden-veld{display:grid;gap:6px;font-weight:650;font-size:.95rem}.melden-veld small{font-weight:400;color:var(--sub)}
+.melden textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--lijn);background:var(--bg);color:var(--ink);font:inherit;font-weight:400;font-size:1rem;line-height:1.45;resize:vertical}
+.melden-evenement{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.melden-evenement span{display:grid;min-width:0}.melden-evenement small{color:var(--sub);font-size:.8rem}.melden-evenement .tekstknop{flex:none}
+.melden-fotos{display:grid;gap:10px}.melden-fotos h3{display:flex;align-items:baseline;gap:8px}.melden-fotos h3 small{font-size:.85rem;font-weight:500;color:var(--sub)}
+.melden-fotos>small{color:var(--sub);font-size:.84rem;line-height:1.45}.melden-fotos .knop{justify-self:start}
+.melden-fotos ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.melden-fotos li{position:relative;display:grid;gap:4px}.melden-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--lijn);background:var(--bg)}
+.melden-fotos li span{font-size:.75rem;color:var(--sub)}.melden-fotos li .rond{position:absolute;top:6px;right:6px;width:32px;height:32px;box-shadow:var(--schaduw)}
+.melden-ctx ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.melden-ctx label{display:flex;gap:10px;align-items:flex-start}
+.melden-ctx label span{display:grid;min-width:0}.melden-ctx small{color:var(--sub);font-size:.84rem;overflow-wrap:anywhere}
+.melden-tekst textarea{font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
+.melden-bewaard{display:flex;gap:6px;align-items:center;font-size:.86rem;color:var(--ok);font-weight:600}.melden-bewaard.fout{color:var(--rood)}
+.melden-na{display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--bg)}.melden-na p{font-weight:600;font-size:.92rem}
+.status .tekstknop{min-height:32px;font-size:.86rem}
+@media (max-width:380px){.balk-knoppen{gap:6px}.balk-knoppen .rond{width:38px;height:38px}}

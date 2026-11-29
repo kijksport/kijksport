@@ -255,6 +255,16 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.4 (test)
+
+- Meld iets (KNTD-32, akkoord maker 29 nov): statistieken geparkeerd; in plaats daarvan actieve feedback. Knop met tekstballon rechtsboven, *Klopt dit niet?* in de details van een evenement, en *Meld iets* in de handleiding en het colofon.
+- Formulier: soort (Fout, Gegevens kloppen niet, Idee, Iets anders), wat er gebeurde, optioneel de stappen, tot 3 foto's (Foto's, camera of Bestanden; `accept="image/*"`, geen `capture`). Foto's worden op het toestel verkleind (langste zijde 1600 px, JPEG 0,85, via canvas): daarmee vallen EXIF en locatie weg. Mislukt verkleinen, dan gaat de foto niet mee, nooit het origineel.
+- Meegestuurde gegevens, elk weg te vinken: versie, scherm, evenement, toestel, browser of beginscherm, schermmaat, thema, weergave, beweging. Nooit kijklijst, voorkeuren of een vast toestel-id.
+- Delen via `navigator.share` (tekst plus bestanden als `canShare` dat toestaat, anders alleen tekst; zonder deelmenu kopiëren). Daarna *Kopieer tekst* en *Deel alleen foto's* als terugval, omdat WhatsApp de tekst bij foto's kan laten vallen. De app zegt nooit 'verstuurd'.
+- Elke melding begint met `KijkSport-melding KS-ddmm-uumm` (Nederlandse tijd), ook in de bestandsnaam van de foto's, zodat meldingen in WhatsApp te vinden zijn. Bedoeld voor de WhatsApp-groep KijkSport meldingen; geen telefoonnummer of groepslink in de code.
+- Concept blijft op het toestel tot *Wis melding*: tekst onder `kijksport-melding`, foto's in IndexedDB (`kijksport-melding`, in de testversie `proef-kijksport-melding`). De app toont alleen 'Concept bewaard' als het opslaan gelukt is.
+- Kern en tests: `src/melden-kern.ts`, `tests/melden.test.ts`. Privacytekst in handleiding en colofon aangevuld.
+
 ## KijkSport 1.8.3 (test)
 
 - Bug (melding maker 28 nov): Uitgelicht toonde afgelopen evenementen. Een evenement telt als afgelopen als start plus duur (`duur()`, de schatting van de agenda-export) voorbij is; zonder tijd na de laatste dag (`afgelopen()` in core.ts). Uitgelicht kiest alleen uit wat nog komt of bezig is.

@@ -2,12 +2,15 @@
 // Verschijnt één keer per versie, alleen voor wie de app al gebruikte. Nieuwe gebruikers slaan het over.
 import {useEffect,useRef,type CSSProperties} from 'react';
 import {opslag} from './kanaal';
-import {Bookmark,History,Target,Sparkles,CalendarClock,MapPin,Flag,SlidersHorizontal,Users,Tv,type LucideIcon} from 'lucide-react';
+import {Bookmark,History,Target,Sparkles,CalendarClock,MapPin,Flag,SlidersHorizontal,Users,Tv,MessageSquareWarning,ImagePlus,type LucideIcon} from 'lucide-react';
 import packageInfo from '../package.json';
 
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.8.4',punten:[
+  {icoon:MessageSquareWarning,kleur:'var(--rood)',titel:'Meld iets',tekst:'Zie je een fout of heb je een idee? Tik rechtsboven op het tekstballonnetje, of bij een evenement op Klopt dit niet?, en deel je melding in WhatsApp.'},
+  {icoon:ImagePlus,kleur:'var(--focus)',titel:'Met foto\'s',tekst:'Voeg tot drie foto\'s of schermafbeeldingen toe. Ze worden op je telefoon verkleind; de locatie gaat eraf.'}]},
  {versie:'1.8.3',punten:[
   {icoon:CalendarClock,kleur:'var(--focus)',titel:'Uitgelicht kijkt vooruit',tekst:'Wat al voorbij is, staat niet meer bij Uitgelicht. Ook in het rijtje sessies van een raceweekend zie je alleen wat nog komt.'}]},
  {versie:'1.8.2',punten:[
