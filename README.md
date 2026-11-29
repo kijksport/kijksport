@@ -255,6 +255,11 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 29 november 2026: KijkSport 1.8.8
+
+- Live voor de testers (akkoord van de maker, 29 nov). Bevat 1.8.3 en de Nu-fix uit 1.8.7. Meld iets (1.8.4–1.8.6) is er op verzoek van de maker uitgehaald; de code staat nog in de geschiedenis van branch `test` (commits 5d6f5a5, ebe7d03, 0f4d512).
+- Nu: een begonnen wedstrijd staat onder de Nu-lijn met *Nu bezig* zolang hij volgens de planning duurt (start plus `duur()`, standaardduur per sport; voetbal 2 uur). Daarna schuift hij boven de lijn, als voorbij.
+
 ## KijkSport 1.8.7 (test)
 
 - Bug (melding tester 29 nov, Feyenoord – Ajax): een begonnen wedstrijd stond boven de Nu-lijn, grijs als voorbij. De Nu-lijn staat nu boven het eerste evenement dat nog niet afgelopen is (`afgelopen`: start plus `duur`, uit de kalender of de standaardduur per sport; voetbal 2 uur). Een lopend evenement krijgt een rode rand en *Nu bezig*; ook in Uitgelicht en de details staat dan *Nu bezig* in plaats van *Geplande starttijd is voorbij*.

@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {opslag,kanaal} from './kanaal';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
-import {Bell,Bookmark,CalendarDays,Check,ChevronDown,ChevronLeft,Copy,ChevronRight,Download,ExternalLink,Info,MessageSquareWarning,MessagesSquare,Moon,Pause,Play,Search,Settings2,ShieldCheck,SlidersHorizontal,Sparkles,Sun,Tv,Upload,X} from 'lucide-react';
+import {Bell,Bookmark,CalendarDays,Check,ChevronDown,ChevronLeft,Copy,ChevronRight,Download,ExternalLink,Info,MessagesSquare,Moon,Pause,Play,Search,Settings2,ShieldCheck,SlidersHorizontal,Sparkles,Sun,Tv,Upload,X} from 'lucide-react';
 import QRCode from 'qrcode';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import raw from './data.json';
@@ -10,8 +10,6 @@ import packageInfo from '../package.json';
 import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,duur,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
 import {laad,bewaar as bewaarOpslag,leesReserve,terugzetten,type Geladen} from './opslag';
 import {Nieuw,nieuwTonen} from './nieuw';
-import {Melden,type Evenement} from './melden';
-import {systeem,type Context} from './melden-kern';
 import {services,viewingAccess,accessLabels,tvPerSport,providerLine,viewingOptions} from './viewing';
 import {encodeSelection,decodeSelection,shareKey} from './share';
 import {sportFacts} from './sportfacts';
@@ -108,7 +106,7 @@ function App(){
  const[settings,setSettings]=useState<Settings>(start.settings),[nieuw,setNieuw]=useState(()=>nieuwTonen(start.status));
  const[page,setPage]=useState<Page>('Vandaag'),[date,setDate]=useState(day()),[view,setView]=useState('Maand'),[search,setSearch]=useState(''),[sportFilter,setSportFilter]=useState('all'),[accessFilter,setAccessFilter]=useState('all');
  const[selected,setSelected]=useState<Event|null>(null),[info,setInfo]=useState(false),[serviceOpen,setServiceOpen]=useState(false),[incoming,setIncoming]=useState<Profile|null>(null);
- const[toast,setToast]=useState(''),[storageError,setStorageError]=useState(''),[qr,setQr]=useState(''),[kopie,setKopie]=useState(''),[infoOpen,setInfoOpen]=useState<string|null>(null),[dag,setDag]=useState(day()),[openVandaag,setOpenVandaag]=useState(0),[weergave,setWeergave]=useState<Weergave>(()=>{try{const w=JSON.parse(opslag().getItem('kijksport-weergave')||'{}');return {veld:w.veld&&typeof w.veld==='object'?w.veld:{},feiten:w.feiten!==false,uit:Array.isArray(w.uit)?w.uit.filter((x:unknown)=>typeof x==='string'):[],vlag:['uit','stil','wapperend'].includes(w.vlag)?w.vlag:standaardVlag,vlagSterkte:typeof w.vlagSterkte==='number'&&w.vlagSterkte>=0&&w.vlagSterkte<=100?w.vlagSterkte:90}}catch{return {veld:{},feiten:true,uit:[],vlag:standaardVlag,vlagSterkte:90}}}),[tvSoort,setTvSoort]=useState('all'),[tvPeriode,setTvPeriode]=useState('all'),[tvSort,setTvSort]=useState('datum'),[beweeg,setBeweeg]=useState(true),[melden,setMelden]=useState(false),[meldOver,setMeldOver]=useState<Evenement|null>(null);
+ const[toast,setToast]=useState(''),[storageError,setStorageError]=useState(''),[qr,setQr]=useState(''),[kopie,setKopie]=useState(''),[infoOpen,setInfoOpen]=useState<string|null>(null),[dag,setDag]=useState(day()),[openVandaag,setOpenVandaag]=useState(0),[weergave,setWeergave]=useState<Weergave>(()=>{try{const w=JSON.parse(opslag().getItem('kijksport-weergave')||'{}');return {veld:w.veld&&typeof w.veld==='object'?w.veld:{},feiten:w.feiten!==false,uit:Array.isArray(w.uit)?w.uit.filter((x:unknown)=>typeof x==='string'):[],vlag:['uit','stil','wapperend'].includes(w.vlag)?w.vlag:standaardVlag,vlagSterkte:typeof w.vlagSterkte==='number'&&w.vlagSterkte>=0&&w.vlagSterkte<=100?w.vlagSterkte:90}}catch{return {veld:{},feiten:true,uit:[],vlag:standaardVlag,vlagSterkte:90}}}),[tvSoort,setTvSoort]=useState('all'),[tvPeriode,setTvPeriode]=useState('all'),[tvSort,setTvSort]=useState('datum'),[beweeg,setBeweeg]=useState(true);
  // Vandaag-lijst: een tegel in de kaart (keuze A van de maker, 28 nov). Voorlopig alleen bij F1; andere sporten volgen.
  const lijst='A' as 'A'|'B';
  const dialog=useRef<HTMLDialogElement>(null),infoDialog=useRef<HTMLDialogElement>(null),serviceDialog=useRef<HTMLDialogElement>(null),importDialog=useRef<HTMLDialogElement>(null),upload=useRef<HTMLInputElement>(null);
@@ -134,18 +132,6 @@ function App(){
  const uitgelichtAan=(sport:string)=>!weergave.uit.includes(sport);
  const stand=sports.every(x=>veldAan(x.id))&&weergave.feiten?'vol':sports.every(x=>!veldAan(x.id))&&!weergave.feiten?'sober':'eigen';
  const[open,setOpen]=useState<string[]>([]);
- // Meld iets: gegevens die met een melding mee kunnen. De tester ziet ze en kan elk onderdeel wegvinken.
- const meldBasis:Context[]=melden?[
-  {id:'versie',label:'Versie',waarde:packageInfo.version+(kanaal==='test'?' (testversie)':'')},
-  {id:'scherm',label:'Scherm',waarde:page+(selected?', details':'')},
-  {id:'systeem',label:'Toestel',waarde:systeem(navigator.userAgent,navigator.maxTouchPoints)},
-  {id:'app',label:'Geopend als',waarde:matchMedia('(display-mode: standalone)').matches||(navigator as Navigator&{standalone?:boolean}).standalone?'app op het beginscherm':'website in de browser'},
-  {id:'schermmaat',label:'Schermmaat',waarde:innerWidth+' × '+innerHeight+' punten'},
-  {id:'thema',label:'Thema',waarde:settings.theme==='dark'?'Donker':'Licht'},
-  {id:'weergave',label:'Weergave',waarde:stand==='vol'?'Volledig':stand==='sober'?'Sober':'Eigen mix'},
-  {id:'beweging',label:'Beweging',waarde:rustig?'Verminder beweging staat aan op het toestel':beweeg?'Aan':'Stilgezet'},
- ]:[];
- const meld=(e?:Event)=>{setMeldOver(e?{id:e.id,titel:kort(e.title),datum:label(e.start,{day:'numeric',month:'short',year:'numeric'})+(e.iso?' '+time(e.iso):'')}:null);setMelden(true)};
  const update=(f:(q:Profile)=>Profile)=>setSettings(s=>({...s,preferences:f(s.preferences)}));
  const nogTeKomen=events.filter(e=>favorites.includes(e.id)&&e.end>=day()).length;
  const favorite=(e:Event)=>update(q=>({...q,favorites:q.favorites.includes(e.id)?q.favorites.filter(i=>i!==e.id):[...q.favorites,e.id]}));
@@ -218,7 +204,7 @@ function App(){
  {kanaal==='test'&&<div className="testbalk" role="note"><b>Testversie {packageInfo.version}</b> Alleen op het testadres, met een eigen kopie van je gegevens.</div>}
  <header className="balk"><button className="merk" onClick={()=>nav('Vandaag')}><img src={import.meta.env.BASE_URL+'icon-192.png'} alt=""/>KijkSport</button>
   {tabs('boven')}
-  <div className="balk-knoppen"><button className="rond" aria-label="Meld iets: een fout, gegevens die niet kloppen of een idee" onClick={()=>meld()}><MessageSquareWarning size={19}/></button><button className="rond" aria-label="Handleiding en instellingen van de app" onClick={()=>setInfo(true)}><Info size={20}/></button>
+  <div className="balk-knoppen"><button className="rond" aria-label="Handleiding en instellingen van de app" onClick={()=>setInfo(true)}><Info size={20}/></button>
   <button className="rond" aria-label={settings.theme==='dark'?'Naar dagweergave':'Naar avondweergave'} onClick={()=>setSettings(s=>({...s,theme:s.theme==='dark'?'light':'dark'}))}>{settings.theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}</button></div></header>
  <main key={page}>{storageError&&<div role="alert" className="melding">{storageError}</div>}
 
@@ -308,7 +294,7 @@ function App(){
    <p>{selected.desc||'Wedstrijdschema en deelnemers zijn nog niet opgenomen. Open de officiële bron voor meer informatie.'}</p>
    {selected.nl&&<p><b>Nederlanders.</b> {selected.nl.text} <a href={selected.nl.source} target="_blank" rel="noreferrer">Bron: {selected.nl.label}</a>, gecontroleerd {label(selected.nl.checked,{day:'numeric',month:'short'})}.</p>}
    {weergave.feiten&&<Weetje sport={selected.sport}/>}
-   <p className="status"><span className={selected.status==='review'?'':'ok'}>{statuses[selected.status]}</span>{selected.checked&&'Gecontroleerd '+label(selected.checked,{day:'numeric',month:'short'})+' · '}<a href={selected.source} target="_blank" rel="noreferrer">Bron<ExternalLink size={13}/></a><button className="tekstknop" onClick={()=>meld(selected)}><MessageSquareWarning size={15}/>Klopt dit niet?</button></p>
+   <p className="status"><span className={selected.status==='review'?'':'ok'}>{statuses[selected.status]}</span>{selected.checked&&'Gecontroleerd '+label(selected.checked,{day:'numeric',month:'short'})+' · '}<a href={selected.source} target="_blank" rel="noreferrer">Bron<ExternalLink size={13}/></a></p>
    <div className="herinner"><label htmlFor="herinner"><Bell size={18}/>Herinner mij via mijn agenda</label><select id="herinner" value={reminder.mode} onChange={e=>setReminder({mode:e.target.value as Reminder['mode'],...(e.target.value==='custom'?{at:selected.start+'T12:00'}:{})})}><option value="none">Geen herinnering</option>{selected.iso&&<><option value="60">60 minuten vooraf</option><option value="15">15 minuten vooraf</option><option value="0">Bij aanvang</option></>}<option value="custom">Kies zelf een tijdstip</option></select>{!selected.iso&&<small>Een herinnering vooraf kan zodra de begintijd bekend is.</small>}{reminder.mode==='custom'&&<label className="eigen">Nederlandse datum en tijd<input type="datetime-local" value={reminder.at||''} onChange={e=>setReminder({mode:'custom',at:e.target.value})}/></label>}<small>Verandert er iets, zet het dan opnieuw in je agenda.</small></div>
    <div className="acties"><button className="knop" onClick={()=>favorite(selected)}><Bookmark size={18} fill={favorites.includes(selected.id)?'currentColor':'none'}/>{favorites.includes(selected.id)?'Op kijklijst':'Bewaar'}</button><button className="knop vol" onClick={()=>exportEvents([selected])}><Download size={17}/>Zet in agenda</button></div>
   </div></div>}</dialog>
@@ -336,8 +322,7 @@ function App(){
     {reserves.length?<ul className="reserve">{reserves.map((r,i)=><li key={r.datum+r.versie+i}><span><b>{cap(label(r.datum,{weekday:'short',day:'numeric',month:'short'}))}{i===0?' (nu)':''}</b><small>{/^\d/.test(r.versie)?'Speelveld '+r.versie:r.versie}, {r.settings.preferences?.favorites?.length||0} op de kijklijst, {r.settings.preferences?.sports?.length||0} sporten</small></span>{i>0&&<button className="knop" onClick={()=>zetTerug(r)}>Zet terug</button>}</li>)}</ul>:<p className="klein">Nog geen reservekopie. Die verschijnt zodra je iets wijzigt.</p>}</div></div></details>
   <details className="hulp"><summary><h3>Bijwerken en op het beginscherm</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>De app werkt zichzelf bij zodra je hem met internet opent; sluit hem daarvoor af en open hem opnieuw. Zonder internet zie je de laatst opgehaalde versie. Elke maandagochtend worden de tijden en zenders van de komende twee weken nagekeken.</p><p>Op het beginscherm zetten: open de app in Safari, tik op Deel en kies <b>Zet op beginscherm</b>. Een app op het beginscherm heeft eigen opslag; neem je selectie mee met de deellink.</p></div></details>
   <details className="hulp"><summary><h3>Over de gegevens</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>KijkSport bevat {events.length} evenementen. Het is een selectie, geen complete tv-gids. Bij elk evenement staan de status en de laatste controledatum.</p><p>Velden, banen en het bord zijn getekend op de gangbare maten. Circuits staan met het noorden boven, of een kwartslag gedraaid als ze lang en smal zijn; het kompas wijst dan naar rechts. De vlag van het land staat erachter, ook bij MotoGP en WEC; hoe goed je hem ziet, stel je in bij Weergave in Sporten.</p><p>Bij ieder evenement staat een link naar de officiële bron.</p><p><a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">Wikidata-licentie</a>, <a href="https://github.com/openfootball/football.json#license" target="_blank" rel="noreferrer">OpenFootball</a>, <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noreferrer">baanvormen (MIT)</a></p></div></details>
-  <details className="hulp"><summary><h3>Iets melden</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>Zie je een fout, klopt een tijd of zender niet, of heb je een idee? Tik rechtsboven op het <b>tekstballonnetje</b>, of bij een evenement op <b>Klopt dit niet?</b>. Tik op <b>Stuur via WhatsApp</b>: WhatsApp opent met de tekst al ingevuld; kies de groep KijkSport meldingen en verstuur. Met foto's (tot drie) volgt daarna <b>Deel of bewaar de foto's</b>: kies WhatsApp, of bewaar ze en voeg ze in WhatsApp toe met de +.</p><p>Elke melding begint met KijkSport-melding en een code, zoals KS-2911-1141. Daarop kun je in WhatsApp zoeken.</p><div className="acties"><button className="knop" onClick={()=>{setInfo(false);meld()}}><MessageSquareWarning size={17}/>Meld iets</button></div></div></details>
-  <details className="hulp"><summary><h3>Privacy</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>Geen trackers, advertenties of accounts. Voorkeuren en de kijklijst staan alleen op dit toestel.</p><p>Een melding blijft als concept op dit toestel staan tot je hem wist. Hij gaat alleen naar buiten als je zelf op Delen tikt, via de app en naar de ontvanger die jij kiest. Foto's worden vooraf op dit toestel verkleind; de locatie gaat er daarbij af.</p></div></details>
+  <details className="hulp"><summary><h3>Privacy</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>Geen trackers, advertenties of accounts. Voorkeuren en de kijklijst staan alleen op dit toestel.</p></div></details>
   <section className="maker" aria-labelledby="maker-titel"><h3 id="maker-titel">Colofon</h3>
    <p className="maker-lead">KijkSport is gemaakt door een team van drie: één sportliefhebber en twee AI's.</p>
    <ul className="makers">
@@ -348,8 +333,7 @@ function App(){
    <dl className="maker-feiten">
     <div><dt>Wat het is</dt><dd>Een gratis webapp om te zien wanneer jullie sporten op tv of via streaming te zien zijn. Geen account, geen reclame.</dd></div>
     <div><dt>Gegevens</dt><dd>De kalender wordt elke week nagelopen. Bij elk evenement staan bron en controledatum.</dd></div>
-    <div><dt>Privacy</dt><dd>Je keuzes en kijklijst staan alleen op dit toestel. Een melding gaat alleen mee als je hem zelf deelt.</dd></div>
-    <div><dt>Iets melden</dt><dd>Fout gezien of een idee? <button className="tekstknop" onClick={()=>{setInfo(false);meld()}}>Meld iets</button></dd></div>
+    <div><dt>Privacy</dt><dd>Je keuzes en kijklijst staan alleen op dit toestel.</dd></div>
     <div><dt>Met dank aan</dt><dd>Baanvormen: <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noreferrer">f1-circuits</a> van Tomislav Bacinger (MIT). Sectorgrenzen en start/finish: baankaarten uit de officiële F1-app (Formula One World Championship Ltd), overgenomen voor gebruik in familiekring. Vlaggen: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noreferrer">flag-icons</a> (MIT). Lettertype: Bricolage Grotesque (OFL).</dd></div>
     <div><dt>Broncode</dt><dd><a href="https://github.com/kijksport/kijksport" target="_blank" rel="noreferrer">github.com/kijksport/kijksport</a></dd></div>
    </dl>
@@ -360,7 +344,6 @@ function App(){
  {tabs('onder')}
  {toast&&<div className="toast" role="status"><Check size={18}/>{toast}</div>}
  <Nieuw open={nieuw} onClose={()=>setNieuw(false)}/>
- <Melden open={melden} onClose={()=>setMelden(false)} basis={meldBasis} evenement={meldOver}/>
  </div>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
