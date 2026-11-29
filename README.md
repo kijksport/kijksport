@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.6 (test)
+
+- Bug (melding maker 29 nov, na 1.8.5): ook alleen tekst via het deelmenu kwam niet aan in WhatsApp. Oorzaak niet vastgesteld. De tekst gaat nu niet meer via het deelmenu maar via WhatsApp's eigen link: knop *Stuur via WhatsApp* (`whatsapp://send?text=`), met als terugval de link `https://wa.me/?text=` (WhatsApp toont dan een contactenlijst). Het deelmenu blijft beschikbaar als 'andere app'. Foto's: *Deel of bewaar de foto's* (deelmenu met alleen bestanden); lukt WhatsApp daar niet, dan Bewaar afbeelding en in WhatsApp toevoegen.
+
 ## KijkSport 1.8.5 (test)
 
 - Bug (melding maker 29 nov): delen naar WhatsApp met foto's verstuurde niets. De iPhone deelt geen afbeelding en tekst tegelijk naar WhatsApp (WebKit-bug 251500). Nu in twee stappen: *1. Deel de tekst* (alleen `text`), daarna *2. Deel de foto's* (alleen `files`, zonder tekst of titel), naar hetzelfde gesprek. Zonder foto's blijft het één knop *Delen*. *Kopieer tekst* staat altijd onder de knoppen.

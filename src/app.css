@@ -460,3 +460,5 @@ dialog.nieuw::backdrop{background:rgba(6,14,12,.6)}
 .melden-delen .knop{flex:1 1 180px}
 .status .tekstknop{min-height:32px;font-size:.86rem}
 @media (max-width:380px){.balk-knoppen{gap:6px}.balk-knoppen .rond{width:38px;height:38px}}
+
+.melden-delen a.knop{text-decoration:none}.melden-delen a.knop.uit{opacity:.45;pointer-events:none}.tekstknop.inline{display:inline;min-height:0;padding:0;font-size:inherit}

@@ -36,7 +36,7 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
  const[c,setC]=useState<Concept>(()=>{try{return leesConcept(opslag().getItem(SLEUTEL))||leegConcept(new Date())}catch{return leegConcept(new Date())}});
  const[fotos,setFotos]=useState<Foto[]>([]),[fotosGeladen,setFotosGeladen]=useState(false),[bezig,setBezig]=useState(false);
  const[tekstOk,setTekstOk]=useState<boolean|null>(null),[fotosOk,setFotosOk]=useState<boolean|null>(null);
- const[melding,setMelding]=useState(''),[gedeeld,setGedeeld]=useState<''|'tekst'|'fotos'|'gekopieerd'|'mislukt'>('');
+ const[melding,setMelding]=useState(''),[gedeeld,setGedeeld]=useState<''|'wa'|'tekst'|'fotos'|'gekopieerd'|'mislukt'>('');
  useEffect(()=>{const d=ref.current;if(!d)return;if(openNu&&!d.open)d.showModal();else if(!openNu&&d.open)d.close()},[openNu]);
  // Bij openen vanuit een evenement: dat evenement in de melding, en de soort op Gegevens als er nog niets is ingevuld.
  useEffect(()=>{if(openNu&&evenement)setC(x=>({...x,evenement,soort:x.wat.trim()?x.soort:'gegevens',uit:x.uit.filter(i=>i!=='evenement')}))},[openNu,evenement]);
@@ -79,7 +79,8 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
 
  const bewaard=tekstOk===false||fotosOk===false?<p className="melden-bewaard fout" role="status">Bewaren op dit toestel lukte niet{fotosOk===false&&tekstOk!==false?' voor de foto\'s':''}. Alles staat nog in dit scherm; deel het nu of kopieer de tekst.</p>
   :!leeg&&tekstOk&&(fotosOk||!fotos.length)?<p className="melden-bewaard" role="status"><Check size={15}/>Concept bewaard op dit toestel.</p>:null;
- const na={tekst:fotos.length?'Stap 1 klaar: de tekst is klaargezet. Tik nu op 2. Deel de foto\'s en kies hetzelfde gesprek.':'Klaargezet in de app die je koos.',fotos:'Foto\'s klaargezet in de app die je koos.',gekopieerd:'Delen kan hier niet; de tekst is gekopieerd. Plak hem in WhatsApp.',mislukt:'Delen en kopiëren lukten niet. Open Bekijk de tekst, houd de tekst vast en kies Kopieer.'};
+ const na={wa:fotos.length?'WhatsApp is geopend met de tekst. Kies de groep en tik op verstuur. Kom daarna terug voor 2. Deel of bewaar de foto\'s.':'WhatsApp is geopend met de tekst. Kies de groep en tik op verstuur.',tekst:fotos.length?'Tekst klaargezet. Tik nu op 2. Deel of bewaar de foto\'s.':'Klaargezet in de app die je koos.',fotos:'Foto\'s klaargezet in de app die je koos.',gekopieerd:'Delen kan hier niet; de tekst is gekopieerd. Plak hem in WhatsApp.',mislukt:'Delen en kopiëren lukten niet. Open Bekijk de tekst, houd de tekst vast en kies Kopieer.'};
+ const wa=encodeURIComponent(tekst);
 
  return <dialog ref={ref} className="blad smal melden" onCancel={onClose} onClick={e=>{if(e.target===ref.current)onClose()}}><div className="blad-inhoud">
   <div className="blad-top"><h2>Meld iets</h2><button className="rond" aria-label="Sluit Meld iets" onClick={onClose}><X/></button></div>
@@ -100,10 +101,12 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
   {bewaard}
   {melding&&<p className="inline-melding" role="status">{melding}</p>}
   {gedeeld&&<p className="melden-na" role="status">{na[gedeeld]}</p>}
-  {fotos.length>0&&<p className="klein">WhatsApp op de iPhone neemt tekst en foto's niet in één keer mee. Deel daarom eerst de tekst en daarna de foto's, allebei naar hetzelfde gesprek.</p>}
-  <div className="acties melden-delen">{fotos.length>0?<><button className="knop vol" disabled={bezig} onClick={deel}><Upload size={17}/>1. Deel de tekst</button><button className={'knop'+(gedeeld==='tekst'?' vol':'')} disabled={bezig} onClick={deelFotos}><Upload size={17}/>2. Deel de foto's</button></>
-   :<button className="knop vol" disabled={leeg||bezig} onClick={deel}><Upload size={17}/>Delen</button>}</div>
+  {/* WhatsApp via de eigen link van WhatsApp (whatsapp://send, terugval wa.me): het deelmenu leverde in WhatsApp niets af (melding maker 29 nov). */}
+  <div className="acties melden-delen">
+   <a className={'knop vol'+(leeg||bezig?' uit':'')} aria-disabled={leeg||bezig} href={leeg?undefined:'whatsapp://send?text='+wa} onClick={e=>{if(leeg||bezig){e.preventDefault();return}setMelding('');setGedeeld('wa')}}><Upload size={17}/>{fotos.length?'1. Stuur tekst via WhatsApp':'Stuur via WhatsApp'}</a>
+   {fotos.length>0&&<button className={'knop'+(gedeeld==='wa'||gedeeld==='tekst'?' vol':'')} disabled={bezig} onClick={deelFotos}><ImagePlus size={17}/>2. Deel of bewaar de foto's</button>}</div>
+  {!leeg&&<p className="klein">WhatsApp ging niet open? <a href={'https://wa.me/?text='+wa} target="_blank" rel="noreferrer" onClick={()=>setGedeeld('wa')}>Probeer deze link</a>, of <button className="tekstknop inline" onClick={deel}>deel via een andere app</button>.{fotos.length>0&&<> Foto's: kies in het deelmenu WhatsApp, of <b>Bewaar afbeelding</b> en voeg ze in WhatsApp toe met de +.</>}</p>}
   {!leeg&&<div className="acties"><button className="tekstknop" onClick={kopieer}><Copy size={15}/>Kopieer tekst</button><button className="tekstknop" onClick={wis}><Trash2 size={15}/>Wis melding</button></div>}
-  <p className="klein">De app verstuurt zelf niets. Delen opent het deelmenu; jij kiest de app en de ontvanger. Of het bericht aankomt, ziet de app niet.</p>
+  <p className="klein">De app verstuurt zelf niets: jij kiest in WhatsApp de ontvanger en tikt op verstuur. Of het bericht aankomt, ziet de app niet.</p>
  </div></dialog>;
 }

@@ -8,8 +8,8 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
- {versie:'1.8.5',punten:[
-  {icoon:ImagePlus,kleur:'var(--focus)',titel:'Foto\'s apart delen',tekst:'WhatsApp op de iPhone neemt tekst en foto\'s niet in één keer mee. Deel daarom eerst de tekst en daarna de foto\'s, naar hetzelfde gesprek.'}]},
+ {versie:'1.8.6',punten:[
+  {icoon:MessageSquareWarning,kleur:'var(--ok)',titel:'Melding rechtstreeks naar WhatsApp',tekst:'Stuur via WhatsApp opent WhatsApp met de tekst al ingevuld. Kies de groep en verstuur. Foto\'s deel of bewaar je daarna apart.'}]},
  {versie:'1.8.4',punten:[
   {icoon:MessageSquareWarning,kleur:'var(--rood)',titel:'Meld iets',tekst:'Zie je een fout of heb je een idee? Tik rechtsboven op het tekstballonnetje, of bij een evenement op Klopt dit niet?, en deel je melding in WhatsApp.'},
   {icoon:ImagePlus,kleur:'var(--focus)',titel:'Met foto\'s',tekst:'Voeg tot drie foto\'s of schermafbeeldingen toe. Ze worden op je telefoon verkleind; de locatie gaat eraf.'}]},
