@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.5 (test)
+
+- Bug (melding maker 29 nov): delen naar WhatsApp met foto's verstuurde niets. De iPhone deelt geen afbeelding en tekst tegelijk naar WhatsApp (WebKit-bug 251500). Nu in twee stappen: *1. Deel de tekst* (alleen `text`), daarna *2. Deel de foto's* (alleen `files`, zonder tekst of titel), naar hetzelfde gesprek. Zonder foto's blijft het één knop *Delen*. *Kopieer tekst* staat altijd onder de knoppen.
+
 ## KijkSport 1.8.4 (test)
 
 - Meld iets (KNTD-32, akkoord maker 29 nov): statistieken geparkeerd; in plaats daarvan actieve feedback. Knop met tekstballon rechtsboven, *Klopt dit niet?* in de details van een evenement, en *Meld iets* in de handleiding en het colofon.

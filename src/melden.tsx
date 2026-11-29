@@ -36,7 +36,7 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
  const[c,setC]=useState<Concept>(()=>{try{return leesConcept(opslag().getItem(SLEUTEL))||leegConcept(new Date())}catch{return leegConcept(new Date())}});
  const[fotos,setFotos]=useState<Foto[]>([]),[fotosGeladen,setFotosGeladen]=useState(false),[bezig,setBezig]=useState(false);
  const[tekstOk,setTekstOk]=useState<boolean|null>(null),[fotosOk,setFotosOk]=useState<boolean|null>(null);
- const[melding,setMelding]=useState(''),[gedeeld,setGedeeld]=useState<''|'samen'|'zonderFotos'|'tekst'|'gekopieerd'|'mislukt'>('');
+ const[melding,setMelding]=useState(''),[gedeeld,setGedeeld]=useState<''|'tekst'|'fotos'|'gekopieerd'|'mislukt'>('');
  useEffect(()=>{const d=ref.current;if(!d)return;if(openNu&&!d.open)d.showModal();else if(!openNu&&d.open)d.close()},[openNu]);
  // Bij openen vanuit een evenement: dat evenement in de melding, en de soort op Gegevens als er nog niets is ingevuld.
  useEffect(()=>{if(openNu&&evenement)setC(x=>({...x,evenement,soort:x.wat.trim()?x.soort:'gegevens',uit:x.uit.filter(i=>i!=='evenement')}))},[openNu,evenement]);
@@ -61,11 +61,12 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
  function verwijder(i:number){setFotos(x=>{URL.revokeObjectURL(x[i].url);return x.filter((_,j)=>j!==i)});setGedeeld('')}
  const bestanden=()=>fotos.map((f,i)=>new File([f.blob],fotoNaam(c.code,i),{type:'image/jpeg',lastModified:Date.now()}));
  // Delen zonder iets eerst af te wachten: de telefoon opent het deelmenu alleen direct na een tik.
+ // Tekst en foto's gaan apart: de iPhone deelt geen afbeelding en tekst tegelijk naar WhatsApp (WebKit-bug 251500);
+ // gecombineerd kwam er in WhatsApp niets aan (melding maker 29 nov). Daarom eerst de tekst, dan de foto's, naar hetzelfde gesprek.
  async function deel(){
-  const files=bestanden();setMelding('');
+  setMelding('');
   try{
-   if(files.length&&navigator.canShare?.({text:tekst,files})){await navigator.share({text:tekst,files});setGedeeld('samen')}
-   else if(navigator.share){await navigator.share({text:tekst});setGedeeld(files.length?'zonderFotos':'tekst')}
+   if(navigator.share){await navigator.share({text:tekst});setGedeeld('tekst')}
    else{await navigator.clipboard.writeText(tekst);setGedeeld('gekopieerd')}
   }catch(err){
    if((err as Error).name==='AbortError'){setMelding('Delen geannuleerd. Je melding staat er nog.');return}
@@ -73,12 +74,12 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
   }
  }
  async function kopieer(){try{await navigator.clipboard.writeText(tekst);setMelding('Tekst gekopieerd. Plak hem in hetzelfde gesprek.')}catch{setMelding('Kopiëren lukte niet. Open Bekijk de tekst, houd de tekst vast en kies Kopieer.')}}
- async function deelFotos(){const files=bestanden();try{if(navigator.canShare?.({files})){await navigator.share({files});setMelding('Foto\'s klaargezet in de app die je koos.')}else setMelding('Deze telefoon kan foto\'s niet vanuit de app delen. Voeg ze toe vanuit Foto\'s.')}catch(err){if((err as Error).name!=='AbortError')setMelding('Delen van de foto\'s lukte niet.')}}
+ async function deelFotos(){const files=bestanden();setMelding('');try{if(navigator.canShare?.({files})){await navigator.share({files});setGedeeld('fotos')}else setMelding('Deze telefoon kan foto\'s niet vanuit de app delen. Stuur ze vanuit Foto\'s naar hetzelfde gesprek.')}catch(err){if((err as Error).name==='AbortError')setMelding('Foto\'s delen geannuleerd. Ze staan er nog.');else setMelding('Delen van de foto\'s lukte niet. Stuur ze vanuit Foto\'s naar hetzelfde gesprek.')}}
  function wis(){if(!confirm('Deze melding wissen? Tekst en foto\'s verdwijnen van dit toestel.'))return;fotos.forEach(f=>URL.revokeObjectURL(f.url));setFotos([]);setC(leegConcept(new Date()));setGedeeld('');setMelding('Melding gewist.')}
 
  const bewaard=tekstOk===false||fotosOk===false?<p className="melden-bewaard fout" role="status">Bewaren op dit toestel lukte niet{fotosOk===false&&tekstOk!==false?' voor de foto\'s':''}. Alles staat nog in dit scherm; deel het nu of kopieer de tekst.</p>
   :!leeg&&tekstOk&&(fotosOk||!fotos.length)?<p className="melden-bewaard" role="status"><Check size={15}/>Concept bewaard op dit toestel.</p>:null;
- const na={samen:'Klaargezet in de app die je koos. Kwam de tekst niet mee met de foto\'s? Kopieer hem en plak hem erachter.',zonderFotos:'Alleen de tekst is klaargezet: deze telefoon deelt geen foto\'s vanuit de app. Stuur de foto\'s apart.',tekst:'Klaargezet in de app die je koos.',gekopieerd:'Delen kan hier niet; de tekst is gekopieerd. Plak hem in WhatsApp.',mislukt:'Delen en kopiëren lukten niet. Open Bekijk de tekst, houd de tekst vast en kies Kopieer.'};
+ const na={tekst:fotos.length?'Stap 1 klaar: de tekst is klaargezet. Tik nu op 2. Deel de foto\'s en kies hetzelfde gesprek.':'Klaargezet in de app die je koos.',fotos:'Foto\'s klaargezet in de app die je koos.',gekopieerd:'Delen kan hier niet; de tekst is gekopieerd. Plak hem in WhatsApp.',mislukt:'Delen en kopiëren lukten niet. Open Bekijk de tekst, houd de tekst vast en kies Kopieer.'};
 
  return <dialog ref={ref} className="blad smal melden" onCancel={onClose} onClick={e=>{if(e.target===ref.current)onClose()}}><div className="blad-inhoud">
   <div className="blad-top"><h2>Meld iets</h2><button className="rond" aria-label="Sluit Meld iets" onClick={onClose}><X/></button></div>
@@ -98,8 +99,11 @@ export function Melden({open:openNu,onClose,basis,evenement}:{open:boolean;onClo
   <details className="hulp melden-tekst"><summary><h3>Bekijk de tekst</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><textarea readOnly rows={8} value={tekst} onFocus={e=>e.currentTarget.select()}/><p className="klein">Code {c.code}. Zoek daarop in WhatsApp om de melding terug te vinden.</p></div></details>
   {bewaard}
   {melding&&<p className="inline-melding" role="status">{melding}</p>}
-  {gedeeld&&<div className="melden-na" role="status"><p>{na[gedeeld]}</p><div className="acties"><button className="knop" onClick={kopieer}><Copy size={17}/>Kopieer tekst</button>{fotos.length>0&&<button className="knop" onClick={deelFotos}><Upload size={17}/>Deel alleen foto's</button>}</div></div>}
-  <div className="acties"><button className="knop vol" disabled={leeg||bezig} onClick={deel}><Upload size={17}/>Delen</button>{!leeg&&<button className="tekstknop" onClick={wis}><Trash2 size={15}/>Wis melding</button>}</div>
+  {gedeeld&&<p className="melden-na" role="status">{na[gedeeld]}</p>}
+  {fotos.length>0&&<p className="klein">WhatsApp op de iPhone neemt tekst en foto's niet in één keer mee. Deel daarom eerst de tekst en daarna de foto's, allebei naar hetzelfde gesprek.</p>}
+  <div className="acties melden-delen">{fotos.length>0?<><button className="knop vol" disabled={bezig} onClick={deel}><Upload size={17}/>1. Deel de tekst</button><button className={'knop'+(gedeeld==='tekst'?' vol':'')} disabled={bezig} onClick={deelFotos}><Upload size={17}/>2. Deel de foto's</button></>
+   :<button className="knop vol" disabled={leeg||bezig} onClick={deel}><Upload size={17}/>Delen</button>}</div>
+  {!leeg&&<div className="acties"><button className="tekstknop" onClick={kopieer}><Copy size={15}/>Kopieer tekst</button><button className="tekstknop" onClick={wis}><Trash2 size={15}/>Wis melding</button></div>}
   <p className="klein">De app verstuurt zelf niets. Delen opent het deelmenu; jij kiest de app en de ontvanger. Of het bericht aankomt, ziet de app niet.</p>
  </div></dialog>;
 }
