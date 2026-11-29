@@ -255,6 +255,12 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.9
+
+- Voetbal: nieuwe competitie *Keuken Kampioen Divisie* (optie `kkd` in `src/data.json`, wens van de maker 29 nov). Standaard uit: bij de eerste start van 1.8.9 zet de app `football:kkd` één keer bij de uitgesloten onderdelen (sleutel `kijksport-optie-kkd`); wie hem aanzet, houdt hem aan.
+- Kalender: speelronde 18 t/m 20 (4–19 december 2026) volgens het programma van de KNVB, gecontroleerd 29 nov; Ziggo en wedstrijdpagina's van fcupdate en voetbalkrant als controle. Kijken: alle wedstrijden live via ESPN Compleet (KPN). De wekelijkse controle vult volgende speelrondes aan.
+- Let op: de testversie neemt `src/data.json` uit `main`. De KKD-wedstrijden mogen pas naar `main` als de code van 1.8.9 daar ook staat, anders ziet live 1.8.8 de nieuwe optie aan.
+
 ## Live 29 november 2026: KijkSport 1.8.8
 
 - Live voor de testers (akkoord van de maker, 29 nov). Bevat 1.8.3 en de Nu-fix uit 1.8.7. Meld iets (1.8.4–1.8.6) is er op verzoek van de maker uitgehaald; de code staat nog in de geschiedenis van branch `test` (commits 5d6f5a5, ebe7d03, 0f4d512).
