@@ -21,13 +21,13 @@ Elke maandagochtend worden de evenementen van de komende veertien dagen nagekeke
 - Geen namen van bronnen of hulpsites in de tekst (zoals WaarOpTV, DartsKing, OpenFootball); de bron staat in `source` of `broadcast.url`.
 - Geen 'niet afzonderlijk gecontroleerd' of 'door jou opgegeven': de app zet zelf de regel 'Zender heeft de rechten; uitzending niet apart nagekeken' bij `basis: "rechten"`.
 - Wel: wat de kijker moet weten, zoals 'Op ESPN 2.', 'Ook via F1 TV.', 'Begintijd van de sessie, niet van de voorbeschouwing.', 'Tijden volgen.' of een tegenstrijdigheid die ertoe doet ('Ziggo noemt 07.00 uur.').
-- Voetbal: 'Eredivisie 2026/27, speelronde 13.'
+- Voetbal: 'Eredivisie 2026/27, speelronde 13.' of 'Keuken Kampioen Divisie 2026/27, speelronde 18.'
 
 ## Werkwijze
 
 1. Lees `src/data.json` in `main` en selecteer de evenementen waarvan `end` binnen veertien dagen valt, plus alles met status `review` in die periode.
 2. Controleer per sport de kalender bij de bond of organisator en de uitzending in een tv-gids (tvgids.nl, de site van de zender).
-3. Werk `src/data.json` bij. Voeg bij meerdaagse toernooien een evenement per uitzenddag toe als de gids dat geeft.
+3. Werk `src/data.json` bij. Keuken Kampioen Divisie (tag `kkd`, sinds 29 nov): vul speelrondes aan tot veertien dagen vooruit vanaf het programma van de KNVB (https://www.knvb.nl/competities/keuken-kampioen-divisie/programma); Ziggo of KPN voor de zender. Voeg bij meerdaagse toernooien een evenement per uitzenddag toe als de gids dat geeft.
 4. Draai `npm test` en `npx tsc --noEmit`. Zoek in de wijziging naar persoonsnamen; die horen niet in deze openbare repository.
 5. Commit op `main` en push. De workflow publiceert beide versies van de app.
 6. Meld kort: wat is gewijzigd, wat kon niet worden bevestigd, welke bronnen spraken elkaar tegen.
