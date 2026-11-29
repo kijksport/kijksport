@@ -255,6 +255,33 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 29 november 2026: KijkSport 1.8.8
+
+- Live voor de testers (akkoord van de maker, 29 nov). Bevat 1.8.3 en de Nu-fix uit 1.8.7. Meld iets (1.8.4–1.8.6) is er op verzoek van de maker uitgehaald; de code staat nog in de geschiedenis van branch `test` (commits 5d6f5a5, ebe7d03, 0f4d512).
+- Nu: een begonnen wedstrijd staat onder de Nu-lijn met *Nu bezig* zolang hij volgens de planning duurt (start plus `duur()`, standaardduur per sport; voetbal 2 uur). Daarna schuift hij boven de lijn, als voorbij.
+
+## KijkSport 1.8.7 (test)
+
+- Bug (melding tester 29 nov, Feyenoord – Ajax): een begonnen wedstrijd stond boven de Nu-lijn, grijs als voorbij. De Nu-lijn staat nu boven het eerste evenement dat nog niet afgelopen is (`afgelopen`: start plus `duur`, uit de kalender of de standaardduur per sport; voetbal 2 uur). Een lopend evenement krijgt een rode rand en *Nu bezig*; ook in Uitgelicht en de details staat dan *Nu bezig* in plaats van *Geplande starttijd is voorbij*.
+
+## KijkSport 1.8.6 (test)
+
+- Bug (melding maker 29 nov, na 1.8.5): ook alleen tekst via het deelmenu kwam niet aan in WhatsApp. Oorzaak niet vastgesteld. De tekst gaat nu niet meer via het deelmenu maar via WhatsApp's eigen link: knop *Stuur via WhatsApp* (`whatsapp://send?text=`), met als terugval de link `https://wa.me/?text=` (WhatsApp toont dan een contactenlijst). Het deelmenu blijft beschikbaar als 'andere app'. Foto's: *Deel of bewaar de foto's* (deelmenu met alleen bestanden); lukt WhatsApp daar niet, dan Bewaar afbeelding en in WhatsApp toevoegen.
+
+## KijkSport 1.8.5 (test)
+
+- Bug (melding maker 29 nov): delen naar WhatsApp met foto's verstuurde niets. De iPhone deelt geen afbeelding en tekst tegelijk naar WhatsApp (WebKit-bug 251500). Nu in twee stappen: *1. Deel de tekst* (alleen `text`), daarna *2. Deel de foto's* (alleen `files`, zonder tekst of titel), naar hetzelfde gesprek. Zonder foto's blijft het één knop *Delen*. *Kopieer tekst* staat altijd onder de knoppen.
+
+## KijkSport 1.8.4 (test)
+
+- Meld iets (KNTD-32, akkoord maker 29 nov): statistieken geparkeerd; in plaats daarvan actieve feedback. Knop met tekstballon rechtsboven, *Klopt dit niet?* in de details van een evenement, en *Meld iets* in de handleiding en het colofon.
+- Formulier: soort (Fout, Gegevens kloppen niet, Idee, Iets anders), wat er gebeurde, optioneel de stappen, tot 3 foto's (Foto's, camera of Bestanden; `accept="image/*"`, geen `capture`). Foto's worden op het toestel verkleind (langste zijde 1600 px, JPEG 0,85, via canvas): daarmee vallen EXIF en locatie weg. Mislukt verkleinen, dan gaat de foto niet mee, nooit het origineel.
+- Meegestuurde gegevens, elk weg te vinken: versie, scherm, evenement, toestel, browser of beginscherm, schermmaat, thema, weergave, beweging. Nooit kijklijst, voorkeuren of een vast toestel-id.
+- Delen via `navigator.share` (tekst plus bestanden als `canShare` dat toestaat, anders alleen tekst; zonder deelmenu kopiëren). Daarna *Kopieer tekst* en *Deel alleen foto's* als terugval, omdat WhatsApp de tekst bij foto's kan laten vallen. De app zegt nooit 'verstuurd'.
+- Elke melding begint met `KijkSport-melding KS-ddmm-uumm` (Nederlandse tijd), ook in de bestandsnaam van de foto's, zodat meldingen in WhatsApp te vinden zijn. Bedoeld voor de WhatsApp-groep KijkSport meldingen; geen telefoonnummer of groepslink in de code.
+- Concept blijft op het toestel tot *Wis melding*: tekst onder `kijksport-melding`, foto's in IndexedDB (`kijksport-melding`, in de testversie `proef-kijksport-melding`). De app toont alleen 'Concept bewaard' als het opslaan gelukt is.
+- Kern en tests: `src/melden-kern.ts`, `tests/melden.test.ts`. Privacytekst in handleiding en colofon aangevuld.
+
 ## KijkSport 1.8.3 (test)
 
 - Bug (melding maker 28 nov): Uitgelicht toonde afgelopen evenementen. Een evenement telt als afgelopen als start plus duur (`duur()`, de schatting van de agenda-export) voorbij is; zonder tijd na de laatste dag (`afgelopen()` in core.ts). Uitgelicht kiest alleen uit wat nog komt of bezig is.

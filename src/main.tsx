@@ -7,7 +7,7 @@ import QRCode from 'qrcode';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import raw from './data.json';
 import packageInfo from '../package.json';
-import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
+import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,duur,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
 import {laad,bewaar as bewaarOpslag,leesReserve,terugzetten,type Geladen} from './opslag';
 import {Nieuw,nieuwTonen} from './nieuw';
 import {services,viewingAccess,accessLabels,tvPerSport,providerLine,viewingOptions} from './viewing';
@@ -51,8 +51,9 @@ function wanneer(e:Event,today:string){
  if(e.start!==e.end)return (e.start<=today&&e.end>=today?'Deze dagen, t/m ':label(e.start,e.start.slice(0,7)===e.end.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'short'})+' t/m ')+label(e.end,{day:'numeric',month:'short'});
  return e.start===today?'Vandaag':e.start===addDays(today,1)?'Morgen':cap(label(e.start,{weekday:'short',day:'numeric',month:'short'}));
 }
-function Aftellen({iso}:{iso:string}){
+function Aftellen({iso,eind}:{iso:string;eind?:number}){
  const now=useNow(1000),left=Math.floor((Date.parse(iso)-now)/1000);
+ if(left<=0&&eind&&now<eind)return <p className="aftellen bezig"><b>Nu bezig</b></p>;
  if(left<=0)return <p className="aftellen voorbij">Geplande starttijd is voorbij</p>;
  const d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),s=left%60,p=(n:number)=>String(n).padStart(2,'0');
  return <p className="aftellen" role="timer" aria-label={(d?d+(d===1?' dag, ':' dagen, '):'')+h+' uur en '+m+' minuten tot de geplande start'}><span aria-hidden="true">Start over </span><b aria-hidden="true">{d?d+' d ':''}{p(h)}:{p(m)}:{p(s)}</b></p>;
@@ -169,17 +170,19 @@ function App(){
   <div><dt>Gegevens</dt><dd>{statuses[e.status]}.{e.updated?' Laatst gewijzigd op '+label(e.updated,{day:'numeric',month:'short',year:'numeric'})+'.':''} {e.checked?'Gecontroleerd op '+label(e.checked,{day:'numeric',month:'short',year:'numeric'})+'.':'Nog niet opnieuw gecontroleerd.'}</dd></div>
  </dl>;
  /** Eén evenement als tv-graphic: scorebalk bij een duel, bord bij een toernooi, tijdenbord bij uitzenddagen, aftelbalk bij een dag zonder tijd. */
+ // Bezig: gestart en nog binnen de duur (uit de kalender of de standaardduur per sport).
+ const bezig=(e:Event)=>!!e.iso&&e.status!=='cancelled'&&Date.parse(e.iso)<=now&&!afgelopen(e,now,today);
  const rij=(e:Event,voorbij=false)=>{
   const t=kort(e.title),deel=t.split(' • '),duel=deel[deel.length-1].split(' – '),isDuel=duel.length===2&&!!e.iso,meerdaags=e.start!==e.end,kids=kinderen(e),over=dagenTussen(today,e.start);
-  const body=isDuel?<><span className="bug"><b>{duel[0]}</b><em>{time(e.iso!)}</em><b>{duel[1]}</b></span><small>{wanneer(e,today)}{deel.length>1?', '+deel.slice(0,-1).join(' • '):''}</small></>
+  const body=isDuel?<><span className="bug"><b>{duel[0]}</b><em>{time(e.iso!)}</em><b>{duel[1]}</b></span><small>{bezig(e)?<b className="bezig-label">Nu bezig</b>:wanneer(e,today)}{deel.length>1?', '+deel.slice(0,-1).join(' • '):''}</small></>
    :meerdaags?<><strong className="g-titel">{t}</strong>{(()=>{const n=dagenTussen(e.start,e.end)+1,nu=dagenTussen(e.start,today);return <span className="dagen" role="img" aria-label={over>0?'Begint over '+over+(over===1?' dag':' dagen')+', duurt '+n+' dagen':nu>=n?'Afgelopen':'Dag '+(nu+1)+' van '+n}>
       {n<=16?<span className="dagen-vakjes">{Array.from({length:n},(_,i)=><i key={i} className={over>0?'':i<nu?'was':i===nu?'nu':''}/>)}</span>:<span className="dagen-lijn"><i style={{width:over>0?'0%':Math.min(100,(nu+1)/n*100)+'%'}}/></span>}
       <span className="dagen-tekst"><span>{label(e.start,e.start.slice(0,7)===e.end.slice(0,7)?{day:'numeric'}:{day:'numeric',month:'short'})} t/m {label(e.end,{day:'numeric',month:'long'})}{e.venue?', '+e.venue:''}</span><em>{over>0?'over '+over+(over===1?' dag':' dagen'):nu>=n?'afgelopen':'dag '+(nu+1)+' van '+n}</em></span></span>})()}
      {kids.length>0&&<span className="splits">{(over>0?kids:kids.filter(c=>c.start>=today).length?kids.filter(c=>c.start>=today):kids.slice(-2)).slice(0,4).map(c=><span key={c.id} className={c.start<today||(c.start===today&&Date.parse(c.iso!)<now)?'was':c.start===today?'nu':''}><b>{label(c.start,{weekday:'short'})}</b><span>{time(c.iso!)}</span><em>{c.start===today&&Date.parse(c.iso!)<now?'vandaag geweest':dagNaam(c.start)}</em></span>)}</span>}</>
-   :e.iso?<span className="tijdplaat"><em>{time(e.iso)}</em><span><strong>{t}</strong><small>{wanneer(e,today)}{e.venue?', '+e.venue:''}</small></span></span>
+   :e.iso?<span className="tijdplaat"><em>{time(e.iso)}</em><span><strong>{t}</strong><small>{bezig(e)?<b className="bezig-label">Nu bezig</b>:wanneer(e,today)}{e.venue?', '+e.venue:''}</small></span></span>
    :<><strong className="g-titel">{t}</strong><span className="togo"><span style={{right:Math.min(96,Math.max(0,over/180*100))+'%'}}/></span><span className="g-voet2"><b>{over>0?'Nog '+over+(over===1?' dag':' dagen'):'Vandaag, tijd volgt'}</b><small>{cap(label(e.start,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</small></span></>;
   const tegel=lijst==='A'&&e.sport==='f1'&&!!circuitKey(e)&&veldAan('f1'),bord=e.sport==='darts'&&meerdaags&&veldAan('darts'),bij=!!e.updated&&dagenTussen(e.updated,today)<=8&&dagenTussen(e.updated,today)>=0;
-  return <article className={'g'+(voorbij?' voorbij':'')+(e.status==='cancelled'?' vervallen':'')+(bord?' met-bord':'')} key={e.id} style={kleur(e.sport)}>{bord&&<DartsHoek play={play}/>}
+  return <article className={'g'+(voorbij?' voorbij':'')+(bezig(e)?' bezig':'')+(e.status==='cancelled'?' vervallen':'')+(bord?' met-bord':'')} key={e.id} style={kleur(e.sport)}>{bord&&<DartsHoek play={play}/>}
    <div className="g-kop"><span>{sportOf(e.sport).name}</span>{zender(e)}<button className="info-knop" aria-expanded={infoOpen===e.id} aria-label={'Meer over '+e.title} onClick={()=>setInfoOpen(infoOpen===e.id?null:e.id)}><Info size={19}/></button>{bewaar(e)}</div>
    <button className="g-open" onClick={()=>setSelected(e)} aria-label={'Bekijk details van '+e.title}>{tegel?<span className="g-tegelrij"><span className="g-tegel"><Veld sport={e.sport} event={e} mini/></span><span>{body}</span></span>:body}
     {opRechten(e)&&<small className="g-recht">Zender heeft de rechten; uitzending niet apart nagekeken</small>}
@@ -194,7 +197,7 @@ function App(){
  const reminder:Reminder=selected?p.reminders[selected.id]||{mode:'none'}:{mode:'none'};
  function setReminder(r:Reminder){if(r.mode==='custom'&&!r.at)r={mode:'none'};if(r.mode==='custom'&&r.at){try{amsterdamUTC(r.at)}catch(err){notify((err as Error).message);return}}if(selected)update(q=>({...q,reminders:{...q.reminders,[selected.id]:r}}))}
  const kop=(title:string,desc:string)=><header className="paginakop"><h1>{title}</h1><p>{desc}</p></header>;
- const tijdlijn=()=>{const heleDag=todayEvents.filter(e=>!e.iso),met=todayEvents.filter(e=>e.iso),i=zonderKinderen([...heleDag,...met]).filter(e=>e.iso).findIndex(e=>Date.parse(e.iso!)>now),nu=<p className="nu" key="nu"><b>Nu</b> {time(new Date(now).toISOString())}</p>;return <div className="lijst">{heleDag.map(e=>rij(e))}{zonderKinderen([...heleDag,...met]).filter(e=>e.iso).flatMap((e,k)=>[...(k===i&&(i>0||heleDag.length)?[nu]:[]),rij(e,i===-1||k<i)])}</div>};
+ const tijdlijn=()=>{const heleDag=todayEvents.filter(e=>!e.iso),met=todayEvents.filter(e=>e.iso),i=zonderKinderen([...heleDag,...met]).filter(e=>e.iso).findIndex(e=>!afgelopen(e,now,today)),nu=<p className="nu" key="nu"><b>Nu</b> {time(new Date(now).toISOString())}</p>;return <div className="lijst">{heleDag.map(e=>rij(e))}{zonderKinderen([...heleDag,...met]).filter(e=>e.iso).flatMap((e,k)=>[...(k===i&&(i>0||heleDag.length||bezig(e))?[nu]:[]),rij(e,i===-1||k<i)])}</div>};
 
  const tabs=(plek:string)=><nav className={'tabs '+plek} aria-label="Hoofdnavigatie">{pages.map(([n,Icon])=><button key={n} className={page===n?'actief':''} aria-current={page===n?'page':undefined} onClick={()=>nav(n)}><Icon size={21}/><span>{n}</span>{n==='Kijklijst'&&nogTeKomen>0&&<b>{nogTeKomen}</b>}</button>)}</nav>;
  return <div className="app">
@@ -210,7 +213,7 @@ function App(){
   <div className="weekstrook" role="group" aria-label="Kies een dag">{Array.from({length:7},(_,i)=>addDays(today,i)).map(d=>{const ids=[...new Set(filtered.filter(e=>occurs(e,d)&&e.status!=='cancelled').map(e=>e.sport))];return <button key={d} aria-pressed={dag===d} aria-label={(d===today?'Vandaag':cap(label(d,{weekday:'long',day:'numeric',month:'long'})))+', '+(ids.length?ids.map(id=>sportOf(id).name).join(', '):'geen sport')} onClick={()=>{setDag(d);setOpenVandaag(n=>n+1);setTimeout(()=>document.getElementById('vak-vandaag')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),30)}}><span>{d===today?'Vand.':label(d,{weekday:'short'})}</span><b>{Number(d.slice(-2))}</b><span className="stippen">{ids.slice(0,4).map(id=><i key={id} style={{background:vloer(id).accent}}/>)}</span></button>})}</div>
   <Vak id="uit" titel="Uitgelicht" sub={hero?kort(hero.title)+(hero.iso?', '+time(hero.iso):''):undefined}>{hero?(()=>{const groot=veldAan(hero.sport),key=circuitKey(hero),weekend=key?sortEvents(filtered.filter(e=>circuitKey(e)===key&&zelfdeWeekend(hero,e))):[],ses=weekend.filter(e=>!afgelopen(e,now,today)),plaat=hero.iso?time(hero.iso):label(hero.start,{day:'numeric',month:'short'});
    const pauze=<button className="pauze" aria-pressed={!beweeg} aria-label={beweeg?'Zet beweging stil':'Laat bewegen'} onClick={()=>setBeweeg(!beweeg)}>{beweeg?<Pause size={14}/>:<Play size={14}/>}</button>;
-   const onder=<><div className="tv-onder">{hero.iso&&hero.status!=='cancelled'?<Aftellen iso={hero.iso}/>:<p className="aftellen">{wanneer(hero,today)}</p>}<button className="knop vol" onClick={()=>setSelected(hero)}>Details</button>{bewaar(hero)}</div>
+   const onder=<><div className="tv-onder">{hero.iso&&hero.status!=='cancelled'?<Aftellen iso={hero.iso} eind={Date.parse(hero.iso)+duur(hero).uren*36e5}/>:<p className="aftellen">{wanneer(hero,today)}</p>}<button className="knop vol" onClick={()=>setSelected(hero)}>Details</button>{bewaar(hero)}</div>
     {(hero.desc||access(hero)==='unset'||weergave.feiten||opRechten(hero))&&<div className="tv-meer">{opRechten(hero)&&<p>Zender volgens de uitzendrechten; de uitzending zelf is niet afzonderlijk gecontroleerd.</p>}{access(hero)==='unset'&&badge(hero,true)}{hero.desc&&<p>{hero.desc}</p>}{weergave.feiten&&<Weetje sport={hero.sport}/>}</div>}</>;
    const balk=<div className="tv-balk3"><span className="tv-tijd">{plaat}</span><span className="tv-naam"><b id="uit-titel">{kort(hero.title)}</b><small>{hero.start===hero.end?cap(label(hero.start,{weekday:'long',day:'numeric',month:'long'})):wanneer(hero,today)}{hero.iso?'':hero.start===hero.end?', tijd volgt':''}</small></span></div>;
    return groot&&weekend.length>1?<section className="tv tv8" style={kleur(hero.sport)} aria-labelledby="uit-titel">
@@ -283,7 +286,7 @@ function App(){
   <div className="blad-inhoud">
    <BaanBron event={selected}/>
    <div className="uit-tijd">{selected.iso&&<b>{time(selected.iso)}</b>}<span>{cap(label(selected.start,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}{selected.end!==selected.start?' tot en met '+label(selected.end):''}<small>{selected.iso?'Nederlandse tijd':'Exacte begintijd nog niet bevestigd'}</small></span></div>
-   {selected.iso&&selected.status!=='cancelled'&&<Aftellen iso={selected.iso}/>}
+   {selected.iso&&selected.status!=='cancelled'&&<Aftellen iso={selected.iso} eind={Date.parse(selected.iso)+duur(selected).uren*36e5}/>}
    <Weekend event={selected} list={filtered} now={now} onSelect={setSelected}/>
    <section className="kijken"><h3>Kijken in Nederland</h3><p className="uit-kijk"><Tv size={18}/><span>{selected.broadcast?watch(selected):'Uitzending nog niet bevestigd'}</span></p>{badge(selected,true)}
     {selected.broadcast?<ul>{viewingOptions(selected).map(o=><li key={o.provider}><b>{o.provider}</b><span>{o.note||(o.basis==='rechten'?'Zender heeft de rechten; uitzending niet apart nagekeken.':o.basis==='opgegeven'?'':'Bevestigd in de tv-gids.')}</span><a href={o.url} target="_blank" rel="noreferrer">Naar {o.provider}<ExternalLink size={14}/></a></li>)}</ul>:<p>Er is nog geen gecontroleerde Nederlandse zender of streamingdienst opgenomen.</p>}

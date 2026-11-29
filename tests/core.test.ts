@@ -31,3 +31,11 @@ test('Uitgelicht: afgelopen volgens geschatte eindtijd, raceweekend zonder ander
  assert.ok(!afgelopen(later,Date.parse('2027-12-05T22:00:00Z')));assert.ok(afgelopen(later,Date.parse('2027-12-05T23:30:00Z')));
  assert.ok(zelfdeWeekend(race,kwali));assert.ok(!zelfdeWeekend(race,later));
 });
+
+test('Nu: voetbalwedstrijd blijft bezig tijdens de standaardduur (Feyenoord – Ajax)',async()=>{
+ const {afgelopen}=await import('../src/core.ts');
+ const w={source:'https://x',desc:'',venue:'',highlight:false,status:'announced' as const,checked:null,broadcast:null,sport:'football',id:'fa',title:'Feyenoord Rotterdam – AFC Ajax',start:'2026-11-29',end:'2026-11-29',iso:'2026-11-29T13:30:00.000Z',tags:['eredivisie']};
+ assert.ok(!afgelopen(w,Date.parse('2026-11-29T14:15:00Z')));// rust
+ assert.ok(!afgelopen(w,Date.parse('2026-11-29T15:25:00Z')));// blessuretijd
+ assert.ok(afgelopen(w,Date.parse('2026-11-29T15:30:00Z')));
+});

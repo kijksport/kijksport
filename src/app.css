@@ -279,7 +279,7 @@ svg.kaal{background:transparent!important}svg.kaal>g:first-child{display:none}
 .togo{position:relative;height:10px;background:var(--bg);border-radius:5px;overflow:hidden}.togo span{position:absolute;inset:0;background:var(--accent);border-radius:5px}
 .g-voet2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.g-voet2 b{font-size:1.12rem;font-weight:800;font-stretch:80%}
 .g-extra{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.g.voorbij{opacity:.62}.g.vervallen .g-titel,.g.vervallen .tijdplaat strong,.g.vervallen .bug b{text-decoration:line-through}
+.g.voorbij{opacity:.62}.g.bezig{box-shadow:0 0 0 2px var(--rood)}.g .bezig-label,.aftellen.bezig b{color:var(--rood);font-weight:700}.g.vervallen .g-titel,.g.vervallen .tijdplaat strong,.g.vervallen .bug b{text-decoration:line-through}
 .sport-streep{height:6px;background:var(--vloer)}
 .sport-veld{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--lijn);font-size:.9rem}
 .sport-veld.breed{padding:12px 0 0;border-top:1px solid var(--lijn)}.sport-veld span{display:grid}.sport-veld small{color:var(--sub)}
