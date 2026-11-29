@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.8.7 (test)
+
+- Bug (melding tester 29 nov, Feyenoord – Ajax): een begonnen wedstrijd stond boven de Nu-lijn, grijs als voorbij. De Nu-lijn staat nu boven het eerste evenement dat nog niet afgelopen is (`afgelopen`: start plus `duur`, uit de kalender of de standaardduur per sport; voetbal 2 uur). Een lopend evenement krijgt een rode rand en *Nu bezig*; ook in Uitgelicht en de details staat dan *Nu bezig* in plaats van *Geplande starttijd is voorbij*.
+
 ## KijkSport 1.8.6 (test)
 
 - Bug (melding maker 29 nov, na 1.8.5): ook alleen tekst via het deelmenu kwam niet aan in WhatsApp. Oorzaak niet vastgesteld. De tekst gaat nu niet meer via het deelmenu maar via WhatsApp's eigen link: knop *Stuur via WhatsApp* (`whatsapp://send?text=`), met als terugval de link `https://wa.me/?text=` (WhatsApp toont dan een contactenlijst). Het deelmenu blijft beschikbaar als 'andere app'. Foto's: *Deel of bewaar de foto's* (deelmenu met alleen bestanden); lukt WhatsApp daar niet, dan Bewaar afbeelding en in WhatsApp toevoegen.

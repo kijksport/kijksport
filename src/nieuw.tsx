@@ -8,6 +8,8 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.8.7',punten:[
+  {icoon:Tv,kleur:'var(--rood)',titel:'Bezig staat bij Nu',tekst:'Een wedstrijd die al begonnen is, blijft onder Nu staan zolang hij volgens de planning duurt, met Nu bezig erbij.'}]},
  {versie:'1.8.6',punten:[
   {icoon:MessageSquareWarning,kleur:'var(--ok)',titel:'Melding rechtstreeks naar WhatsApp',tekst:'Stuur via WhatsApp opent WhatsApp met de tekst al ingevuld. Kies de groep en verstuur. Foto\'s deel of bewaar je daarna apart.'}]},
  {versie:'1.8.4',punten:[
