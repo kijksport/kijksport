@@ -255,7 +255,9 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
-## KijkSport 1.9.0 (alleen testversie)
+## KijkSport 1.9.1 (alleen testversie)
+
+- 1.9.1: kunstschaatsen toont de tekening standaard (net als motorsport en darts); in 1.9.0 stond die standaard uit, waardoor de details geen beeld hadden.
 
 - Kunstschaatsen (`figure`) als nieuwe sport met de opties EK, WK en Grand Prix-finale. Kalender: Grand Prix-finale Chongqing (10–13 dec 2026, onder voorbehoud: de ISU-pagina noemt ook 10–12), EK Lausanne (27–31 jan 2027), WK Tampere (17–21 mrt 2027), bronnen ISU, gecontroleerd 2 dec.
 - Kijken: EK en WK via NOS Live (de NOS heeft de live-rechten van EK en WK kunstrijden t/m seizoen 2026/27); Grand Prix-finale via het YouTube-kanaal van de ISU in landen zonder omroep, voor Nederland nog niet bevestigd.
