@@ -255,6 +255,15 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.0 (alleen testversie)
+
+- Kunstschaatsen (`figure`) als nieuwe sport met de opties EK, WK en Grand Prix-finale. Kalender: Grand Prix-finale Chongqing (10–13 dec 2026, onder voorbehoud: de ISU-pagina noemt ook 10–12), EK Lausanne (27–31 jan 2027), WK Tampere (17–21 mrt 2027), bronnen ISU, gecontroleerd 2 dec.
+- Kijken: EK en WK via NOS Live (de NOS heeft de live-rechten van EK en WK kunstrijden t/m seizoen 2026/27); Grand Prix-finale via het YouTube-kanaal van de ISU in landen zonder omroep, voor Nederland nog niet bevestigd.
+- Kijkdienst YouTube toegevoegd; `NOS Live` en `YouTube` als zendernamen herkend.
+- Graphic kunstschaatsen: ijsvloer van bovenaf, een acht met drie sprongen (lutz, flip, axel) en een pirouette. Graphic zwemmen opnieuw: één bad, snelsten in baan 4 en 5, wereldrecordlijn.
+- WK zwemmen kortebaan Beijing: NOS Live als zender (stand 2 dec).
+- Nieuwe kalenderonderdelen staan voorlopig in `src/data-proef.json` (alleen op `test`); `src/kalender.ts` voegt ze samen met `src/data.json` uit `main`. Bij livegang: inhoud naar `data.json`, `data-proef.json` leeg (`{"sports":[],"events":[]}`). Let op de test in `tests/circuit.test.ts` (zwemmen: `checked` en `basis`/`note`).
+
 ## KijkSport 1.8.9
 
 - Voetbal: nieuwe competitie *Keuken Kampioen Divisie* (optie `kkd` in `src/data.json`, wens van de maker 29 nov). Standaard uit: bij de eerste start van 1.8.9 zet de app `football:kkd` één keer bij de uitgesloten onderdelen (sleutel `kijksport-optie-kkd`); wie hem aanzet, houdt hem aan.

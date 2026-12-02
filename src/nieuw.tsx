@@ -8,6 +8,9 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.0',punten:[
+  {icoon:Sparkles,kleur:'var(--rood)',titel:'Kunstschaatsen',tekst:'Nieuwe sport: de Grand Prix-finale, het EK en het WK. Je ziet een schaatser een acht rijden, met sprongen en een pirouette.'},
+  {icoon:Tv,kleur:'var(--focus)',titel:'Zwemmen in één bad',tekst:'Eén wedstrijdbad met de snelsten in het midden, zoals op tv. Bij de kijkdiensten staat nu ook YouTube.'}]},
  {versie:'1.8.9',punten:[
   {icoon:SlidersHorizontal,kleur:'var(--focus)',titel:'Keuken Kampioen Divisie',tekst:'Onder Sporten > Voetbal kun je nu ook de Keuken Kampioen Divisie (Eerste Divisie) aanzetten. Standaard staat hij uit.'}]},
  {versie:'1.8.8',punten:[
