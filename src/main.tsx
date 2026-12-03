@@ -5,7 +5,7 @@ import {flushSync} from 'react-dom';
 import {Bell,Bookmark,CalendarDays,Check,ChevronDown,ChevronLeft,Copy,ChevronRight,Download,ExternalLink,Info,MessagesSquare,Moon,Pause,Play,Search,Settings2,ShieldCheck,SlidersHorizontal,Sparkles,Sun,Tv,Upload,X} from 'lucide-react';
 import QRCode from 'qrcode';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
-import raw from './data.json';
+import {kalender as raw} from './kalender';
 import packageInfo from '../package.json';
 import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,duur,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
 import {laad,bewaar as bewaarOpslag,leesReserve,terugzetten,type Geladen} from './opslag';
@@ -33,9 +33,9 @@ const makers=[
  {naam:'Claude',rol:'Bouwer: code, banen tekenen, bronnen nalopen en testen.',icoon:Sparkles,ios:'https://apps.apple.com/app/id6473753684',android:'https://claude.ai',web:'https://claude.ai'},
 ].map(m=>({...m,url:platform==='ios'?m.ios:platform==='android'?m.android:m.web,winkel:platform==='ios'?'App Store':platform==='android'&&m.android.includes('play.google')?'Google Play':''}));
 /** Sporten waarbij de tekening standaard aan staat. */
-const metVeld=[...motorsport,'darts'];
+const metVeld=[...motorsport,'darts','figure'];
 const dagenTussen=(a:string,b:string)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5);
-const soorten=[{id:'motor',naam:'Motorsport',ids:['f1','motogp','wec']},{id:'bal',naam:'Balsport',ids:['football','tennis','rugby','hockey']},{id:'ijs',naam:'IJs en water',ids:['speed','short','swimming','winter']},{id:'overig',naam:'Overig',ids:['darts','cycling','olympics','athletics','gym','mma']}];
+const soorten=[{id:'motor',naam:'Motorsport',ids:['f1','motogp','wec']},{id:'bal',naam:'Balsport',ids:['football','tennis','rugby','hockey']},{id:'ijs',naam:'IJs en water',ids:['speed','short','figure','swimming','winter']},{id:'overig',naam:'Overig',ids:['darts','cycling','olympics','athletics','gym','mma']}];
 const cap=(t:string)=>t.charAt(0).toUpperCase()+t.slice(1);
 const shareUrl=(p:Profile)=>location.origin+location.pathname+'#'+shareKey+'='+encodeSelection(p);
 const kleur=(sport:string)=>({'--vloer':vloer(sport).vloer,'--inkt':vloer(sport).inkt,'--accent':vloer(sport).accent}) as React.CSSProperties;

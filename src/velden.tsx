@@ -2,7 +2,7 @@
 // Maten zijn de gangbare reglementaire maten; ze dienen als tekening, niet als meetgegeven per stadion.
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import type {Event} from './core';
-import kalender from './data.json';
+import {kalender} from './kalender';
 import {useId} from 'react';
 import data from './circuits.json';
 import {track,type CircuitInfo} from './circuit';
@@ -48,9 +48,10 @@ export const veld:Record<string,{vloer:string;inkt:string;accent:string;plaat:st
  football:{vloer:'#1d7442',inkt:'#fff',accent:'#2fa862',plaat:'Veld, gebruikelijk 105 bij 68 meter'},
  tennis:{vloer:'#245c9e',inkt:'#fff',accent:'#3d8bdf',plaat:'Baan van 23,77 bij 10,97 meter'},
  cycling:{vloer:'#4d6b2c',inkt:'#fff',accent:'#e0a800',plaat:'Peloton en kopgroep op de weg'},
- swimming:{vloer:'#0f7da6',inkt:'#fff',accent:'#18a8cf',plaat:'Wedstrijdbad met acht banen'},
+ swimming:{vloer:'#0f7da6',inkt:'#fff',accent:'#18a8cf',plaat:'Wedstrijdbad met acht banen, de snelsten in het midden'},
  speed:{vloer:'#dcedf6',inkt:'#10314c',accent:'#2a7fc2',plaat:'Baan van 400 meter met baanwissel'},
  short:{vloer:'#e6eff4',inkt:'#1c2452',accent:'#5d54c4',plaat:'Ovaal van 111,12 meter op 60 bij 30 meter ijs'},
+ figure:{vloer:'#c9d3df',inkt:'#1f2b52',accent:'#c23a78',plaat:'IJsvloer van bovenaf: een acht met drie sprongen en een pirouette'},
  darts:{vloer:'#201c1a',inkt:'#fff',accent:'#e0523f',plaat:'Bord met twintig vakken, 20 bovenaan'},
  athletics:{vloer:'#b3432e',inkt:'#fff',accent:'#d9603f',plaat:'Atletiekbaan met acht banen'},
  gym:{vloer:'#d9c8a2',inkt:'#2c2414',accent:'#b08a3c',plaat:'Vloer van 12 bij 12 meter'},
@@ -98,17 +99,52 @@ function Tennis({play}:S){const rally='M96 122L304 186L98 172L302 116Z';return <
  <Dot at={[304,186]} path={rally} dur={5.5} play={play}><circle r="3.4" cx="1.6" cy="2.4" fill="#0e2b4d" opacity=".35"/><circle r="3.4" fill="#d8f03c"/></Dot>
 </>}
 
-function Zwembad({play,pool}:S&{pool?:number}){const kort=pool===25,x0=kort?115:30,w=kort?170:340,rope=['#e33e3e','#f6f8f4','#2456b8'];return <>
- <rect width="400" height="300" fill="#cfdde2"/>
- <rect x={x0-8} y="57" width={w+16} height="186" rx="3" fill="#e9f0f2"/>
- <rect x={x0} y="65" width={w} height="170" fill="#0f7da6"/>
- {Array.from({length:8},(_,i)=>{const y=75.6+i*21.25;return <g key={i}>
-  <path d={`M${x0+12} ${y}H${x0+w-12}M${x0+12} ${y-5}v10M${x0+w-12} ${y-5}v10`} stroke="#0a5876" strokeWidth="2.2"/>
-  <Dot at={[x0+w*(.25+((i*37)%50)/100),y]} path={`M${x0+8} ${y}H${x0+w-8}H${x0+8}`} dur={11+((i*5)%4)} begin={-i*1.3} play={play}><path d="M-9 0h-9" stroke="#bfe6f2" strokeWidth="2.4" strokeLinecap="round" opacity=".7"/><ellipse rx="5" ry="2.6" fill="#f2c9a5"/><circle cx="4.6" r="2" fill="#16242b"/></Dot>
- </g>})}
- {Array.from({length:9},(_,i)=><path key={i} d={`M${x0} ${65+i*21.25}H${x0+w}`} stroke={i%8?rope[i%3]:'#f6f8f4'} strokeWidth={i%8?1.6:0} strokeDasharray="5 3"/>)}
- <path d={`M${x0+34} 61V239M${x0+w-34} 61V239`} stroke="#e33e3e" strokeWidth="1" strokeDasharray="3 3" opacity=".8"/>
- {Array.from({length:8},(_,i)=><rect key={i} x={x0-7} y={69+i*21.25} width="6" height="13" rx="1.5" fill="#f6f8f4" stroke="#8fa3ab" strokeWidth=".6"/>)}
+/** Zwemmen: één wedstrijdbad met acht banen. De snelsten zwemmen in het midden (baan 4 en 5), de rest volgt in een pijlpunt. De gele lijn is de wereldrecordlijn uit de tv-uitzending. */
+function Zwembad({play,mini,pool}:S&{pool?:number}){const kort=pool===25,x0=kort?115:30,w=kort?170:340,T=9,uit=[3,2,1,0,0,1,2,3],lag=[.95,.6,.35,0,.1,.25,.7,.85],muts=['#e33e3e','#f6f8f4','#2456b8','#e0a800','#e0a800','#16242b','#e33e3e','#f6f8f4'],F='Bricolage Grotesque Variable, sans-serif';
+ const xs=x0+14,xe=x0+w-14,baan=(i:number)=>73+22*i;
+ // Zelfde beweging voor iedereen: duik, dan in rechte lijn naar de keerwand, even stil, weg. De achterstand is een tijdsverschil.
+ const beweeg=(y:number,begin:number)=>play&&<><animateMotion path={`M${xs} ${y}H${xe}`} dur={T+'s'} begin={(begin-T)+'s'} repeatCount="indefinite" calcMode="linear" keyPoints="0;.18;1;1" keyTimes="0;.08;.7;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.86;.94;1" dur={T+'s'} begin={(begin-T)+'s'} repeatCount="indefinite"/></>;
+ return <>
+ <rect width="400" height="300" fill="#d5e0e4"/>
+ <rect x={x0-8} y="54" width={w+16} height="192" rx="4" fill="#eef3f5"/>
+ <rect x={x0} y="62" width={w} height="176" fill="#0f86b3"/>
+ {Array.from({length:8},(_,i)=>{const y=baan(i);return <path key={i} d={`M${x0+14} ${y}H${x0+w-14}M${x0+14} ${y-4}v8M${x0+w-14} ${y-4}v8`} stroke="#0a5876" strokeWidth="2.2" opacity=".75"/>})}
+ {Array.from({length:7},(_,k)=>{const y=84+22*k;return <g key={k} strokeWidth="2.4"><path d={`M${x0} ${y}H${x0+w}`} stroke={W}/><path d={`M${x0+34} ${y}H${x0+w-34}`} stroke="#2456b8" strokeDasharray="4 3"/><path d={`M${x0} ${y}h34M${x0+w-34} ${y}h34`} stroke="#e33e3e" strokeDasharray="4 3"/></g>})}
+ <rect x={x0+w-4} y="62" width="4" height="176" fill="#16242b" opacity=".55"/>
+ {Array.from({length:8},(_,i)=>{const y=baan(i),mid=i===3||i===4;return <g key={i}><rect x={x0-17} y={y-7} width="14" height="14" rx="2" fill={mid?'#e0a800':W} stroke="#8fa3ab" strokeWidth=".6"/>{!mini&&<text x={x0-10} y={y+3.5} textAnchor="middle" fontSize="9" fontWeight="700" fill="#1b2a33" fontFamily={F}>{i+1}</text>}</g>})}
+ <g transform={play?undefined:`translate(${x0+w*.62+10} 0)`}><path d="M0 58V242" stroke="#e0a800" strokeWidth="2"/>{!mini&&<><rect x="-14" y="38" width="28" height="15" rx="7.5" fill="#e0a800"/><text y="49" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1b2a33" fontFamily={F}>WR</text></>}
+  {play&&<animateMotion path={`M${xs} 0H${xe}`} dur={T+'s'} begin={(-.4-T)+'s'} repeatCount="indefinite" calcMode="linear" keyPoints="0;.18;1;1" keyTimes="0;.08;.7;1"/>}</g>
+ {muts.map((m,i)=>{const y=baan(i);return <g key={i} transform={play?undefined:`translate(${x0+w*.62-uit[i]*14} ${y})`}>{beweeg(0,lag[i])}<g transform={play?`translate(0 ${y})`:undefined}>
+  <path d="M-22 0h-16" stroke="#d6f1fa" strokeWidth="2.6" strokeLinecap="round" opacity=".6"/><ellipse rx="6.5" ry="2.8" fill="#f2c9a5"/><circle cx="5" r="2.4" fill={m} stroke="#0a3a4d" strokeWidth=".5"/>
+  {play&&<><circle cx="1" cy="-4.6" r="1.4" fill="#fff"><animate attributeName="opacity" values="1;0" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></circle><circle cx="1" cy="4.6" r="1.4" fill="#fff"><animate attributeName="opacity" values="0;1" dur=".5s" calcMode="discrete" repeatCount="indefinite"/></circle></>}
+ </g></g>})}
+</>}
+
+/** Kunstschaatsen: de ijsvloer van bovenaf. Een schaatser rijdt een acht met drie sprongen (de stippellijn is de vlucht) en eindigt met een pirouette in het midden. */
+const acht='M200 150A72 72 0 1 0 344 150A72 72 0 1 0 200 150A72 72 0 1 1 56 150A72 72 0 1 1 200 150';
+const sprongen=[{d:'M315.6 207.3A72 72 0 0 0 336 182.9',van:.141,tot:.17,naam:'Lutz',x:296,y:186,b:44},{d:'M281.3 78.6A72 72 0 0 0 249.6 81.5',van:.292,tot:.32,naam:'Flip',x:265,y:103,b:38},{d:'M94.7 213.9A72 72 0 0 1 70.5 193.4',van:.531,tot:.559,naam:'Axel',x:112,y:186,b:42}];
+function Kunstschaatsen({play,mini}:S){const id=useId().replace(/:/g,''),T='12s',F='Bricolage Grotesque Variable, sans-serif';
+ const tijd=(a:number)=>a.toFixed(3);
+ const toon=(van:number)=>play&&<animate attributeName="opacity" values="0;0;1;1" keyTimes={`0;${tijd(van)};${tijd(van+.01)};1`} dur={T} repeatCount="indefinite"/>;
+ const groei=[0,...sprongen.flatMap(s=>[s.van,(s.van+s.tot)/2,s.tot]),1];
+ const chip=(x:number,y:number,b:number,t:string)=>!mini&&<g><rect x={x-b/2} y={y-9} width={b} height="18" rx="9" fill="#1f2b52"/><text x={x} y={y+4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily={F}>{t}</text></g>;
+ return <>
+ <defs><linearGradient id={'ijs'+id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f8fbfd"/><stop offset="1" stopColor="#dbe7f0"/></linearGradient>
+  <mask id={'vlucht'+id} maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300"><rect width="400" height="300" fill="#fff"/><g fill="none" stroke="#000" strokeWidth="9">{sprongen.map(s=><path key={s.naam} d={s.d}/>)}</g></mask></defs>
+ <rect width="400" height="300" fill="#c9d3df"/>
+ <g fill="#1f2b52" opacity=".8">{Array.from({length:9},(_,i)=><rect key={i} x={140+i*14} y="38" width="10" height="9" rx="2"/>)}</g>
+ {!mini&&<text x="201" y="30" textAnchor="middle" fontSize="8" fontWeight="700" fill="#1f2b52" opacity=".7" fontFamily={F}>JURY</text>}
+ <rect x="20" y="56" width="360" height="188" rx="50" fill="#1f2b52"/><rect x="26" y="62" width="348" height="176" rx="45" fill={`url(#ijs${id})`}/>
+ <path d={acht} fill="none" stroke="#9fb6c8" strokeWidth="1" strokeDasharray="1 4" opacity=".7"/>
+ <g>{play&&<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.92;.99;1" dur={T} repeatCount="indefinite"/>}
+  <path d={acht} fill="none" stroke="#c23a78" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="906" strokeDashoffset={play?906:0} mask={`url(#vlucht${id})`}>{play&&<animate attributeName="stroke-dashoffset" values="906;0;0" keyTimes="0;.8;1" dur={T} repeatCount="indefinite"/>}</path>
+  {sprongen.map(s=><g key={s.naam} opacity={play?0:1}>{toon(s.van)}<path d={s.d} fill="none" stroke="#c23a78" strokeWidth="2" strokeDasharray="3 4"/>{chip(s.x,s.y,s.b,s.naam)}</g>)}
+  <g opacity={play?0:1}>{toon(.8)}<path d="M200 154a4 4 0 1 1 0 -8a6 6 0 1 1 0 12a9 9 0 1 1 0 -18a12 12 0 1 1 0 24" fill="none" stroke="#c23a78" strokeWidth="1.4"/>{chip(200,105,64,'Pirouette')}
+   <path d="M200 128l2 5.6l5.6 2l-5.6 2l-2 5.6l-2 -5.6l-5.6 -2l5.6 -2z" fill="#e0a800">{play&&<animateTransform attributeName="transform" type="rotate" values="0 200 135.6;0 200 135.6;900 200 135.6;900 200 135.6" keyTimes="0;.8;.92;1" dur={T} repeatCount="indefinite"/>}</path></g>
+  <g transform={play?undefined:'translate(200 150)'}>{play&&<animateMotion path={acht} dur={T} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.8;1"/>}
+   <circle r="5" fill="#c23a78" stroke="#fff" strokeWidth="1.6">{play&&<animate attributeName="r" values={groei.map((_,i)=>i>0&&i<groei.length-1&&(i-1)%3===1?'8.5':'5').join(';')} keyTimes={groei.map(tijd).join(';')} dur={T} repeatCount="indefinite"/>}</circle></g>
+ </g>
+ {!mini&&<g transform="translate(340 266)"><rect x="-32" y="-10" width="64" height="20" rx="6" fill="#1f2b52"/><path d="M-20 -2.5c-2.2 -3 -6.4 -1.2 -4.6 1.8l4.6 4.4l4.6 -4.4c1.8 -3 -2.4 -4.8 -4.6 -1.8z" fill="#c23a78"/><text x="6" y="3.5" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#fff" fontFamily={F}>Kiss &amp; Cry</text></g>}
 </>}
 
 function Langebaan({play}:S){const lap='M125 208.5H275A58.5 58.5 0 0 0 275 91.5L125 78.5A71.5 71.5 0 0 0 125 221.5H275A71.5 71.5 0 0 0 275 78.5L125 91.5A58.5 58.5 0 0 0 125 208.5Z';return <>
@@ -317,7 +353,7 @@ export function Veld({sport,event,play=false,mini,detail,className,vlag='uit',vl
   kompas=detail?hoeken.reduce((a,b)=>vrij(b)>vrij(a)+4?b:a):[x+w-16,y+16]}
  const mland=!c&&event?motorLand(event):null;
  const vurl=detail&&vlag!=='uit'?(c?vlagUrl(landVan[key!]):mland?vlagUrl(mland):null):null;
- const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi/>:<Sporthal/>;
+ const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='figure'?<Kunstschaatsen {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi/>:<Sporthal/>;
  const svg=<svg ref={ref} className={'veld '+(className||'')} viewBox={vb} preserveAspectRatio={c||sport==='darts'?'xMidYMid meet':'xMidYMid slice'} style={{background:vurl?'transparent':c?'#26323c':vloer(sport).vloer}} aria-hidden="true" focusable="false">{body}</svg>;
  // Vlag als eigen laag over het hele vlak, de baan erboven.
  if(vurl)return <div className="veld-stapel" style={c?undefined:{background:vloer(sport).vloer}}><svg className="vlag-laag" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Vlag url={vurl} vb={[0,0,400,300]} wapper={vlag==='wapperend'} sterkte={vlagSterkte}/></svg>{svg}</div>;
