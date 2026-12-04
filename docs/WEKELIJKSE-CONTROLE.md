@@ -1,6 +1,10 @@
-# Wekelijkse controle van de kalender
+# Controle van de kalender
 
-Elke maandagochtend worden de evenementen van de komende veertien dagen nagekeken. Op donderdagochtend volgt een korte controle van evenementen in de komende zeven dagen die nog geen tijd hebben (meerdaagse toernooien zonder uitzenddagen, status `date` of `review`), omdat zenders hun uitzendtijden vaak pas een paar dagen vooraf publiceren. Het doel: begintijden en Nederlandse zenders kloppen, en meerdaagse toernooien hebben per dag een uitzendmoment als de tv-gids dat geeft.
+Drie geplande controles houden de kalender bij:
+
+- **Maandag 07.47 uur:** alle evenementen van vandaag tot en met veertien dagen vooruit, plus evenementen in die periode die nog ontbreken.
+- **Donderdag 07.47 uur:** alle evenementen van vandaag tot en met zeven dagen vooruit, met nadruk op het weekend: begintijden en zenders per dag zo volledig mogelijk, omdat zenders hun uitzendtijden vaak pas een paar dagen vooraf publiceren.
+- **De eerste van de maand 10.13 uur:** grote toernooien (WK's, EK's, Olympische Spelen, grand slams, grote rondes, motorsportkalenders) voor de komende twaalf maanden: datums, plaats, rechthebbende en ontbrekende toernooien. Geen uitzendtijden per dag.
 
 ## Regels
 
