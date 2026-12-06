@@ -8,6 +8,10 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.2',punten:[
+  {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: Pro League',tekst:'Onder Sporten > Hockey staat nu de Pro League. De wedstrijden van Oranje in Valencia staan erin, met de NOS als zender. Bij voetbal en hockey zie je de competitie naast de sport.'},
+  {icoon:CalendarClock,kleur:'var(--rood)',titel:'Rustiger tijdenbord',tekst:'Het witte kader om de tijden van vandaag is weg. Wat al voorbij is, staat vager. In de details van een toernooi zie je nu ook alle uitzenddagen.'},
+  {icoon:SlidersHorizontal,kleur:'var(--ok)',titel:'HBO Max Sport',tekst:'Nieuwe kijkdienst voor HBO Max met de Sport add-on, zoals voor live UFC. Je weergave gaat nu ook mee als je je selectie deelt.'}]},
  {versie:'1.9.1',punten:[
   {icoon:Sparkles,kleur:'var(--rood)',titel:'Kunstschaatsen',tekst:'Nieuwe sport: de Grand Prix-finale, het EK en het WK. Je ziet een schaatser een acht rijden, met sprongen en een pirouette.'},
   {icoon:Tv,kleur:'var(--focus)',titel:'Zwemmen in één bad',tekst:'Eén wedstrijdbad met de snelsten in het midden, zoals op tv. Bij de kijkdiensten staat nu ook YouTube.'}]},
