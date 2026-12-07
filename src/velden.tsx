@@ -59,12 +59,12 @@ export const veld:Record<string,{vloer:string;inkt:string;accent:string;plaat:st
  olympics:{vloer:'#a83f2c',inkt:'#fff',accent:'#d9603f',plaat:'Atletiekbaan met acht banen'},
  winter:{vloer:'#e9f1f6',inkt:'#12314d',accent:'#3f8fc9',plaat:'Skipiste met slalompoorten'},
  rugby:{vloer:'#27683a',inkt:'#fff',accent:'#3f9a58',plaat:'Veld van 100 meter met twee doelgebieden'},
- hockey:{vloer:'#1c57a3',inkt:'#fff',accent:'#3d86dd',plaat:'Veld van 91,4 bij 55 meter met twee cirkels'},
+ hockey:{vloer:'#1c57a3',inkt:'#fff',accent:'#3d86dd',plaat:'Strafcorner bij het doel: aangeven, stoppen en de sleeppush in het doel'},
 };
 const fallback={vloer:'#3a4450',inkt:'#fff',accent:'#8aa0b4',plaat:''};
 export const vloer=(sport:string)=>veld[sport]||fallback;
 
-type S={play:boolean;mini?:boolean};
+type S={play:boolean;mini?:boolean;detail?:boolean};
 const W='#f6f8f4';
 /** Stip die langs een pad beweegt; zonder beweging staat hij stil op `at`. */
 function Dot({at,path,dur,begin=0,play,children,...rest}:{at:[number,number];path:string;dur:number;begin?:number;play:boolean;children?:ReactNode}&React.SVGProps<SVGGElement>){
@@ -292,15 +292,33 @@ function Rugby({play}:S){const pas='M262 104L236 128L210 152L184 176L158 200';re
  {[[262,104],[236,128],[210,152],[184,176],[158,200]].map(([x,y])=><circle key={x} cx={x+9} cy={y+2} r="3.6" fill="#f6f8f4" stroke="#163d22" strokeWidth=".8"/>)}
  <Dot at={[236,128]} path={pas+'L262 104'} dur={7} play={play}><ellipse rx="5.2" ry="3.2" transform="rotate(-40)" fill="#b9692c" stroke="#fff" strokeWidth="1"/></Dot>
 </>}
-function Hockey({play}:S){const loop='M150 190L215 120L300 150L340 150L300 150L215 120Z';return <>
+// Hockey: nagespeelde strafcorner, ingezoomd op de cirkel (keuze maker 7 dec, variant B). Lus van 7 seconden:
+// aangeven vanaf de achterlijn (10 m van de paal), stoppen buiten de cirkel, sleeppush, doelpunt; verdedigers sprinten uit zodra de bal gespeeld is.
+const SC=7,sck=(...t:number[])=>t.map(x=>(x/SC).toFixed(4)).join(';');
+const scSpelers:[number,number,number,number,number,number,string,string,number][]=[
+ [383,201,376,196,.4,.9,'#ff8a1f','#fff',5.4],[311,163,313,161,1.4,1.7,'#ff8a1f','#fff',5.4],[313,141,318,146,2,2.5,'#ff8a1f','#fff',5.4],
+ [320,112,330,118,.6,2,'#ff8a1f','#fff',5.4],[322,190,334,182,.6,2,'#ff8a1f','#fff',5.4],
+ [385,126,330,148,.6,2.1,'#f6f8f4','#0e2f5c',5.4],[385,135,356,140,.6,2.3,'#f6f8f4','#0e2f5c',5.4],[385,165,354,164,.6,2.3,'#f6f8f4','#0e2f5c',5.4],[385,174,342,176,.6,2.4,'#f6f8f4','#0e2f5c',5.4],
+ [375,150,370,148,.6,1.6,'#ffd23f','#0e2f5c',5.9]];
+function ScLijn({d,t0,t1,t2,kleur,breed}:{d:string;t0:number;t1:number;t2:number;kleur:string;breed:number}){return <path d={d} fill="none" stroke={kleur} strokeWidth={breed} strokeLinecap="round" pathLength={100} strokeDasharray="100 100" strokeDashoffset={100} opacity={0}>
+ <animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes={sck(0,t0,t1,SC)} dur={SC+'s'} repeatCount="indefinite"/>
+ <animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes={sck(0,t0-.01,t0,t2,Math.min(t2+.6,SC),SC)} dur={SC+'s'} repeatCount="indefinite"/></path>}
+function Hockey({play,detail}:S){const bal=<><circle r="4.6" cx="1.4" cy="2" fill="#0b2a55" opacity=".4"/><circle r="4.3" fill="#fff" stroke="#0b2a55" strokeWidth=".6"/></>;return <>
  <rect width="400" height="300" fill="#143f78"/><rect x="21.75" y="42.75" width="356.5" height="214.5" fill="#1c57a3"/>
- <g fill="none" stroke={W} strokeWidth="1.7"><rect x="21.75" y="42.75" width="356.5" height="214.5"/><path d="M200 42.75V257.25M111 42.75V257.25M289 42.75V257.25"/>
-  <path d="M21.75 85.9A57 57 0 0 1 78.75 142.9V157.1A57 57 0 0 1 21.75 214.1M378.25 85.9A57 57 0 0 0 321.25 142.9V157.1A57 57 0 0 0 378.25 214.1"/>
-  <path d="M21.75 66.4A76.5 76.5 0 0 1 98.25 142.9V157.1A76.5 76.5 0 0 1 21.75 233.6M378.25 66.4A76.5 76.5 0 0 0 301.75 142.9V157.1A76.5 76.5 0 0 0 378.25 233.6" strokeWidth="1" strokeDasharray="3 6"/></g>
- <path d="M21.75 142.9H15V157.1H21.75M378.25 142.9H385V157.1H378.25" fill="#0e2f5c" stroke={W} strokeWidth="1.3"/>
- <g fill={W}><circle cx="46.7" cy="150" r="1.8"/><circle cx="353.3" cy="150" r="1.8"/></g>
- {[[150,190],[215,120],[300,150],[250,205]].map(([x,y])=><circle key={x} cx={x-7} cy={y+5} r="4" fill="#ff8a1f" stroke="#fff" strokeWidth="1"/>)}{[[330,150],[280,118],[268,178]].map(([x,y])=><circle key={x} cx={x+8} cy={y-4} r="4" fill="#f6f8f4" stroke="#0e2f5c" strokeWidth="1"/>)}
- <Dot at={[215,120]} path={loop} dur={8} play={play}><circle r="3.4" cx="1.4" cy="2" fill="#0b2a55" opacity=".4"/><circle r="3.2" fill="#fff"/></Dot>
+ <g fill="none" stroke={W} strokeWidth="1.7"><rect x="21.75" y="42.75" width="356.5" height="214.5"/><path d="M289 42.75V257.25"/>
+  <path d="M378.25 85.9A57 57 0 0 0 321.25 142.9V157.1A57 57 0 0 0 378.25 214.1"/>
+  <path d="M378.25 66.4A76.5 76.5 0 0 0 301.75 142.9V157.1A76.5 76.5 0 0 0 378.25 233.6" strokeWidth="1" strokeDasharray="3 6"/>
+  <path d="M378.25 103.9v-3M378.25 196.1v3" strokeWidth="2.4"/></g>
+ <circle cx="353.3" cy="150" r="1.8" fill={W}/>
+ <path d="M378.25 142.9H385V157.1H378.25" fill="#0e2f5c" stroke={W} strokeWidth="1.3"/>
+ {play&&<><rect x="378.9" y="143.6" width="5.4" height="12.8" fill="#ff8a1f" opacity="0"><animate attributeName="opacity" values="0;0;.95;0;0" keyTimes={sck(0,2.8,2.95,3.9,SC)} dur={SC+'s'} repeatCount="indefinite"/></rect>
+  <ScLijn d="M378 198L316 158" t0={.6} t1={1.5} t2={2.4} kleur="#f6f8f4" breed={1.2}/><ScLijn d="M317 152L382 145.5" t0={2.5} t1={2.8} t2={4.6} kleur="#ff8a1f" breed={1.8}/></>}
+ <g>{play&&<animate attributeName="opacity" values="1;1;0;0;1" keyTimes={sck(0,5.6,6.2,6.6,SC)} dur={SC+'s'} repeatCount="indefinite"/>}
+  {scSpelers.map(([x0,y0,x1,y1,t0,t1,f,st,r],i)=><g key={i} transform={play?undefined:`translate(${x0} ${y0})`}><circle r={r} fill={f} stroke={st} strokeWidth="1"/>
+   {play&&<animateMotion path={`M${x0} ${y0}L${x1} ${y1}`} dur={SC+'s'} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes={sck(0,t0,t1,SC)}/>}</g>)}
+  <g transform={play?undefined:'translate(378 198)'}>{bal}{play&&<animateMotion path="M378 198L316 158L317 152L382 145.5" dur={SC+'s'} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;.474;.474;.517;.517;1;1" keyTimes={sck(0,.6,1.5,1.9,2.2,2.5,2.8,SC)}/>}</g></g>
+ {play&&detail&&<g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes={sck(0,.2,5.4,5.9,SC)} dur={SC+'s'} repeatCount="indefinite"/>
+  <path d="M220 88h86l-6 15h-86z" fill="#f6f8f4"/><text x="258" y="99.5" textAnchor="middle" fontFamily="system-ui,sans-serif" fontWeight="800" fontStyle="italic" fontSize="9.5" fill="#0e2f5c">STRAFCORNER</text></g>}
 </>}
 function Piste({play}:S){const spoor='M60 20C150 50 60 92 150 112S250 120 220 168S330 200 300 244S350 280 380 300',poort:[number,number,string][]=[[108,58,'#e33e3e'],[112,100,'#2456b8'],[236,128,'#e33e3e'],[214,176,'#2456b8'],[322,212,'#e33e3e'],[296,252,'#2456b8']];return <>
  <rect width="400" height="300" fill="#e9f1f6"/><path d="M0 0H130C40 120 180 190 60 300H0Z" fill="#dbe7ef"/><path d="M400 0H330C250 90 400 150 330 300H400Z" fill="#dbe7ef"/>
@@ -340,6 +358,7 @@ export function Veld({sport,event,play=false,mini,detail,className,vlag='uit',vl
  const ses=c&&event?sessieVan(event):'weekend',lt=c?lichtVan(event,circuits[key!]):'dag';let laag:{y:number;h:number}|null=null;
  // Circuits krijgen een eigen uitsnede rond de baan, zodat ook een smalle baan het beeld vult.
  let vb='0 0 400 300',kompas:[number,number]=[372,30],vbn=[0,0,400,300];
+ if(sport==='hockey'){vb='212 82 180 135';vbn=[212,82,180,135]}
  if(c){const xs=c.points.map(q=>q[0]-40),ys=c.points.map(q=>q[1]+37),m=mini?16:detail?12:26;
   // In het detailscherm staat de baaninfo in beeld: ruimte vrijhouden boven (circuitnaam) en onder (sectoren en baangegevens).
   const boven=detail?40:reserve?22:0,onder=0;
@@ -353,7 +372,7 @@ export function Veld({sport,event,play=false,mini,detail,className,vlag='uit',vl
   kompas=detail?hoeken.reduce((a,b)=>vrij(b)>vrij(a)+4?b:a):[x+w-16,y+16]}
  const mland=!c&&event?motorLand(event):null;
  const vurl=detail&&vlag!=='uit'?(c?vlagUrl(landVan[key!]):mland?vlagUrl(mland):null):null;
- const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='figure'?<Kunstschaatsen {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi/>:<Sporthal/>;
+ const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='figure'?<Kunstschaatsen {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p} detail={detail}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi/>:<Sporthal/>;
  const svg=<svg ref={ref} className={'veld '+(className||'')} viewBox={vb} preserveAspectRatio={c||sport==='darts'?'xMidYMid meet':'xMidYMid slice'} style={{background:vurl?'transparent':c?'#26323c':vloer(sport).vloer}} aria-hidden="true" focusable="false">{body}</svg>;
  // Vlag als eigen laag over het hele vlak, de baan erboven.
  if(vurl)return <div className="veld-stapel" style={c?undefined:{background:vloer(sport).vloer}}><svg className="vlag-laag" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Vlag url={vurl} vb={[0,0,400,300]} wapper={vlag==='wapperend'} sterkte={vlagSterkte}/></svg>{svg}</div>;

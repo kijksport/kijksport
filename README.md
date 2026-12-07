@@ -255,6 +255,11 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.3 (test, 7 dec, nog niet live)
+
+- Hockeytekening (KNTD-41, keuze maker: variant B): ingezoomd op de cirkel (`viewBox 212 82 180 135`) met een nagespeelde strafcorner in een lus van 7 seconden (SMIL, zoals de andere velden; pauzeert buiten beeld). Zonder beweging de beginstand. Hockey staat nu standaard met tekening (`metVeld`).
+- Verder gelijk aan 1.9.2.
+
 ## KijkSport 1.9.2 (test, 6 dec, nog niet live)
 
 - Tijdenbord van een toernooi (KNTD-38): geen wit kader meer om de tijd van vandaag. Afgelopen uitzenddag vager (`afgelopen()` met duur), bezig of nog vandaag gewone tekst met rode tijd; bezig toont *nu bezig*.
