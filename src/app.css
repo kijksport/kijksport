@@ -272,7 +272,7 @@ svg.kaal{background:transparent!important}svg.kaal>g:first-child{display:none}
 .splits{display:grid;gap:3px}.splits>span{display:grid;grid-template-columns:34px 64px minmax(0,1fr);align-items:stretch;gap:8px;background:var(--bg);min-height:30px;font-size:.86rem}
 .splits>span>*{display:grid;align-items:center}
 .splits b{justify-items:center;background:var(--accent);background:color-mix(in srgb,var(--accent) 80%,#000);color:#fff;font-weight:800}.splits span span{font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}.splits em{font-style:normal;color:var(--sub)}
-.splits .was{opacity:.55}.splits .nu{outline:2px solid var(--ink);outline-offset:-2px}.splits .nu em{color:var(--ink);font-weight:700}
+.splits .was{opacity:.55}.splits .nu em{color:var(--ink);font-weight:700}
 .tijdplaat{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
 .tijdplaat em{display:grid;place-items:center;padding:4px 12px;background:var(--accent);background:color-mix(in srgb,var(--accent) 80%,#000);color:#fff;font-style:normal;font-size:1.5rem;font-weight:800;font-stretch:78%;font-variant-numeric:tabular-nums}
 .tijdplaat>span{display:grid;align-content:center;gap:1px;padding:7px 10px;background:var(--bg);min-width:0}.tijdplaat strong{font-size:1.04rem;font-weight:800;font-stretch:80%;line-height:1.12;overflow-wrap:anywhere}
@@ -441,3 +441,9 @@ dialog.nieuw::backdrop{background:rgba(6,14,12,.6)}
 .g-tegel{display:block;width:112px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#26323c}
 .g-tegel .veld{width:100%;height:100%}
 .vlag-sterkte span{display:grid}.vlag-sterkte small{color:var(--sub);font-variant-numeric:tabular-nums}.vlag-sterkte input{width:46%;accent-color:var(--accent)}
+/* 1.9.2: competitie naast de sport; uitzenddagen in de details; kleinere tekening bij veldsporten in de details. */
+.competitie{font-weight:600;opacity:.8}
+.splits .nu::after{content:none}
+.uitzenddagen{display:grid;gap:8px}.uitzenddagen h3{font-size:1.1rem}
+.blad-veld:not(.circuit){aspect-ratio:auto;height:20dvh;min-height:150px;max-height:220px;display:flex;justify-content:center}
+.blad-veld:not(.circuit)>.veld,.blad-veld:not(.circuit)>.veld-stapel{width:auto;height:100%;aspect-ratio:4/3;max-width:100%}

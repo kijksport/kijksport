@@ -255,6 +255,25 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 7 december 2026: KijkSport 1.9.3
+
+- 1.9.2 en 1.9.3 live voor de testers (akkoord van de maker, 7 dec). De proefkalender (hockey-optie Pro League met de wedstrijden in Valencia, UFC 335) staat nu in `src/data.json`; `src/data-proef.json` is weer leeg.
+
+## KijkSport 1.9.3 (test, 7 dec)
+
+- Hockeytekening (KNTD-41, keuze maker: variant B): ingezoomd op de cirkel (`viewBox 212 82 180 135`) met een nagespeelde strafcorner in een lus van 7 seconden (SMIL, zoals de andere velden; pauzeert buiten beeld). Zonder beweging de beginstand. Hockey staat nu standaard met tekening (`metVeld`).
+- Verder gelijk aan 1.9.2.
+
+## KijkSport 1.9.2 (test, 6 dec)
+
+- Tijdenbord van een toernooi (KNTD-38): geen wit kader meer om de tijd van vandaag. Afgelopen uitzenddag vager (`afgelopen()` met duur), bezig of nog vandaag gewone tekst met rode tijd; bezig toont *nu bezig*.
+- Details van een toernooi tonen alle uitzenddagen (KNTD-3).
+- Competitie naast de sport op de kaart en in de details bij voetbal, hockey en rugby, behalve als de titel de naam al bevat (KNTD-36).
+- Tekening in de details kleiner bij veldsporten: 20dvh (150–220 px), veld in 4:3 midden in de balk; circuits ongewijzigd (KNTD-37).
+- Delen neemt nu ook de weergave mee (`w` in de deellink; oudere versies negeren die). Licht of donker blijft per toestel (KNTD-4).
+- Kijkdienst *HBO Max Sport* (`hbosport`): wie die kiest, heeft ook gewoon HBO Max. Zendernaam `HBO Max Sport` in de kalender (KNTD-39).
+- Proefkalender (`src/data-proef.json`): hockey krijgt de optie *Pro League* (`proleague`, standaard aan) met de twaalf wedstrijden van Oranje in Valencia (14–22 dec, tijden van fih.hockey: begin uitzending, wedstrijd 10 minuten later; zender NOS volgens de KNHB, 30 nov). UFC 335 met tijd en HBO Max Sport. Bij livegang naar `data.json`.
+
 ## KijkSport 1.9.1 (live sinds 3 dec, akkoord maker)
 
 - 1.9.1: kunstschaatsen toont de tekening standaard (net als motorsport en darts); in 1.9.0 stond die standaard uit, waardoor de details geen beeld hadden.
