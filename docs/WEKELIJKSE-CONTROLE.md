@@ -1,6 +1,10 @@
-# Wekelijkse controle van de kalender
+# Controle van de kalender
 
-Elke maandagochtend worden de evenementen van de komende veertien dagen nagekeken. Het doel: begintijden en Nederlandse zenders kloppen, en meerdaagse toernooien hebben per dag een uitzendmoment als de tv-gids dat geeft.
+Drie geplande controles houden de kalender bij:
+
+- **Maandag 07.47 uur:** alle evenementen van vandaag tot en met veertien dagen vooruit, plus evenementen in die periode die nog ontbreken.
+- **Donderdag 07.47 uur:** alle evenementen van vandaag tot en met zeven dagen vooruit, met nadruk op het weekend: begintijden en zenders per dag zo volledig mogelijk, omdat zenders hun uitzendtijden vaak pas een paar dagen vooraf publiceren.
+- **De eerste van de maand 10.13 uur:** grote toernooien (WK's, EK's, Olympische Spelen, grand slams, grote rondes, motorsportkalenders) voor de komende twaalf maanden: datums, plaats, rechthebbende en ontbrekende toernooien. Geen uitzendtijden per dag.
 
 ## Regels
 
@@ -9,8 +13,10 @@ Elke maandagochtend worden de evenementen van de komende veertien dagen nagekeke
 - Een evenement waarvan datum, tijd, zender, deelname of beschrijving wijzigt, of dat nieuw wordt toegevoegd, krijgt ook `updated` met de datum van de controle. De app toont dan ruim een week de markering Bijgewerkt. Alleen `checked` bijwerken zonder inhoudelijke wijziging zet `updated` niet.
 - `basis: "gids"` alleen als de uitzending met datum, tijd en zender in een tv-gids of op de site van de zender staat. Anders `"rechten"`.
 - Een tijd die het begin van een tv-uitzending is en niet de start van de wedstrijd, staat zo in `desc`.
+- Geeft de zender bij een meerdaags toernooi de tijd per dag, dan komt er een evenement per uitzenddag (titel van het toernooi, een komma en de dag). Dat geldt ook bij een handmatige zenderwijziging buiten de vaste controle: tijden alleen in `broadcast.note` zetten is niet genoeg, want de app toont ze dan niet als begintijd.
 - Bij tegenstrijdige bronnen gaat de organisator of bond voor; de afwijking wordt gemeld.
 - Tijden in `iso` zijn UTC; de app toont Nederlandse tijd.
+- Veldrijden komt niet in de kalender en hoeft niet als ontbrekend te worden gemeld (besluit maker 7 dec). Wielrennen blijft beperkt tot de weg.
 - Nederlandse deelname staat in het veld `nl` (`text`, `source`, `label`, `checked`). Alleen invullen als een bron de deelnemers noemt, bijvoorbeeld een loting, startlijst of selectie. Geen bron: het veld weglaten.
 
 ## Teksten voor gebruikers (vanaf 23 november 2026)
