@@ -9,7 +9,7 @@ type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
  {versie:'1.9.3',punten:[
-  {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: strafcorner',tekst:'De hockeytekening speelt nu een strafcorner na: aangeven, stoppen, sleeppush en doelpunt. Je ziet hem in de details en bij Uitgelicht; het label STRAFCORNER staat alleen in de details. Met Sober of Beperk beweging staat hij stil.'}]},
+  {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: strafcorner',tekst:'De hockeytekening speelt nu een strafcorner na: aangeven, stoppen, sleeppush en doelpunt. Je ziet hem in de details en bij Uitgelicht; het label STRAFCORNER staat alleen in de details. Met Beperk beweging of de pauzeknop staat hij stil.'}]},
  {versie:'1.9.2',punten:[
   {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: Pro League',tekst:'Onder Sporten > Hockey staat nu de Pro League. De wedstrijden van Oranje in Valencia staan erin, met de NOS als zender. Bij voetbal en hockey zie je de competitie naast de sport.'},
   {icoon:CalendarClock,kleur:'var(--rood)',titel:'Rustiger tijdenbord',tekst:'Het witte kader om de tijden van vandaag is weg. Wat al voorbij is, staat vager. In de details van een toernooi zie je nu ook alle uitzenddagen.'},
