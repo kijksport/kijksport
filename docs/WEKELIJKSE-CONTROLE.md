@@ -16,6 +16,7 @@ Drie geplande controles houden de kalender bij:
 - Geeft de zender bij een meerdaags toernooi de tijd per dag, dan komt er een evenement per uitzenddag (titel van het toernooi, een komma en de dag). Dat geldt ook bij een handmatige zenderwijziging buiten de vaste controle: tijden alleen in `broadcast.note` zetten is niet genoeg, want de app toont ze dan niet als begintijd.
 - Bij tegenstrijdige bronnen gaat de organisator of bond voor; de afwijking wordt gemeld.
 - Tijden in `iso` zijn UTC; de app toont Nederlandse tijd.
+- Veldrijden komt niet in de kalender en hoeft niet als ontbrekend te worden gemeld (besluit maker 7 dec). Wielrennen blijft beperkt tot de weg.
 - Nederlandse deelname staat in het veld `nl` (`text`, `source`, `label`, `checked`). Alleen invullen als een bron de deelnemers noemt, bijvoorbeeld een loting, startlijst of selectie. Geen bron: het veld weglaten.
 
 ## Teksten voor gebruikers (vanaf 23 november 2026)
