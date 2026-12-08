@@ -262,6 +262,7 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 - Details bij F1: Parcours-kop, groot donker podium met sectoren, start/finish en rijrichting, baaninformatie ernaast (ronderecord: tik voor coureur en jaar), legenda en raceweekend.
 - Lijstkaarten, Wanneer op tv en Sporten tonen de baankaart in dezelfde stijl. Alle 24 banen, sectoren en baangegevens uit `circuits.json` zijn ongewijzigd. Geen bochtnummers (keuze maker 28 nov: sectoren). Vlag, lucht en sessielaag van Broadcast 02 zijn bij F1 niet meer te zien; de vlaginstelling geldt nog voor MotoGP en WEC.
 - Beweging: CSS-animatie, stil buiten beeld, met de pauzeknop en bij Beperk beweging.
+- Alleen in de testversie: knop *F1 Parcours / F1 Speelveld* in de gele testbalk wisselt met één tik tussen het Parcours-ontwerp en het ontwerp van 1.9.3 (alleen F1). De keuze blijft bewaard op het toestel (`proef:kijksport-f1stijl`). De live versie heeft deze knop niet en toont Parcours. Cache `speelveld-v34`.
 
 ## Live 7 december 2026: KijkSport 1.9.3
 
