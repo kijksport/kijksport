@@ -255,6 +255,14 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.10.0 (test, 8 dec)
+
+- Formule 1 in de stijl van Parcours 0.12.2 (KNTD-42, opdracht maker 8 dec): alleen F1, de andere sporten zijn ongewijzigd. Nieuw bestand `src/parcours.tsx` met `src/parcours.css` (alles met voorvoegsel `pc-`) en het lettertype Big Shoulders (`src/fonts`, SIL Open Font License).
+- Uitgelicht bij F1: GP-naam groot in Big Shoulders, rode starttijd, kleine baankaart op een donker podium met kompas en lichtspoor (komeet), tegels voor baanlengte, ronden of eerste GP en ronderecord, aftelling als kilometerteller, het raceweekend als route met haltes.
+- Details bij F1: Parcours-kop, groot donker podium met sectoren, start/finish en rijrichting, baaninformatie ernaast (ronderecord: tik voor coureur en jaar), legenda en raceweekend.
+- Lijstkaarten, Wanneer op tv en Sporten tonen de baankaart in dezelfde stijl. Alle 24 banen, sectoren en baangegevens uit `circuits.json` zijn ongewijzigd. Geen bochtnummers (keuze maker 28 nov: sectoren). Vlag, lucht en sessielaag van Broadcast 02 zijn bij F1 niet meer te zien; de vlaginstelling geldt nog voor MotoGP en WEC.
+- Beweging: CSS-animatie, stil buiten beeld, met de pauzeknop en bij Beperk beweging.
+
 ## Live 7 december 2026: KijkSport 1.9.3
 
 - 1.9.2 en 1.9.3 live voor de testers (akkoord van de maker, 7 dec). De proefkalender (hockey-optie Pro League met de wedstrijden in Valencia, UFC 335) staat nu in `src/data.json`; `src/data-proef.json` is weer leeg.
