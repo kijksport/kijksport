@@ -8,8 +8,6 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
- {versie:'1.10.0',punten:[
-  {icoon:Flag,kleur:'var(--rood)',titel:'Formule 1 in Parcours-stijl',tekst:'F1 heeft weer het ontwerp van Parcours: grote GP-naam, rode starttijd, de baan met een lichtspoor en een aftelklok die doortelt. Het raceweekend staat als route met haltes. Alle circuits en baangegevens zijn gebleven. De andere sporten zijn niet veranderd.'}]},
  {versie:'1.9.3',punten:[
   {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: strafcorner',tekst:'De hockeytekening speelt nu een strafcorner na: aangeven, stoppen, sleeppush en doelpunt. Je ziet hem in de details en bij Uitgelicht; het label STRAFCORNER staat alleen in de details. Met Beperk beweging of de pauzeknop staat hij stil.'}]},
  {versie:'1.9.2',punten:[

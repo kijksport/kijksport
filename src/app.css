@@ -349,9 +349,6 @@ dialog.nieuw::backdrop{background:rgba(6,14,12,.6)}
 @keyframes nieuw-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.nieuw li{animation:none}}
 /* Testkanaal: balk bovenin, alleen in de testversie */
-.f1-wissel{display:inline-flex;border:1.5px solid #1b1400;border-radius:999px;overflow:hidden;font-weight:700;font-size:.78rem}
-.f1-wissel span{padding:3px 10px}
-.f1-wissel .aan{background:#1b1400;color:#f5b400}
 .testbalk{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:#f5b400;color:#1b1400;font-size:.8rem;line-height:1.3;text-align:center}
 /* Sporten: ingeklapte kaarten en één keuze voor alle sporten (1.7.2) */
 .sportkeuze{grid-template-columns:1fr;gap:8px}
