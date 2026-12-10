@@ -255,6 +255,14 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.4 (test, 10 dec)
+
+- Nieuwe sport Kickboksen met de optie Glory, direct na MMA onder Overig. Standaard uit, net als MMA. Tekening: ring van bovenaf met touwen en een rode en blauwe hoek (stilstaand).
+- Kijkdienst Veronica / KIJK (`kijk`): zender Veronica en KIJK tellen daarvoor.
+- Wielrennen in drie opties: Voorjaarsklassiekers (`klassiekers`), Grote rondes en WK op de weg (`all`, bestaande id) en Baanwielrennen (`baan`).
+- Proefkalender (`src/data-proef.json`): Glory Collision 10 (12 dec, voorrondes op Veronica, hele avond op KIJK met ticket), zes extra voorjaarsklassiekers 2027, EK baan Berlijn en WK baan Saint-Quentin-en-Yvelines.
+- De test met F1 in Parcours-stijl (1.10.0) staat geparkeerd in branch `f1-parcours`.
+
 ## Live 7 december 2026: KijkSport 1.9.3
 
 - 1.9.2 en 1.9.3 live voor de testers (akkoord van de maker, 7 dec). De proefkalender (hockey-optie Pro League met de wedstrijden in Valencia, UFC 335) staat nu in `src/data.json`; `src/data-proef.json` is weer leeg.
