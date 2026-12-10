@@ -38,7 +38,7 @@ const makers=[
 /** Sporten waarbij de tekening standaard aan staat. */
 const metVeld=[...motorsport,'darts','figure','hockey'];
 const dagenTussen=(a:string,b:string)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5);
-const soorten=[{id:'motor',naam:'Motorsport',ids:['f1','motogp','wec']},{id:'bal',naam:'Balsport',ids:['football','tennis','rugby','hockey']},{id:'ijs',naam:'IJs en water',ids:['speed','short','figure','swimming','winter']},{id:'overig',naam:'Overig',ids:['darts','cycling','olympics','athletics','gym','mma']}];
+const soorten=[{id:'motor',naam:'Motorsport',ids:['f1','motogp','wec']},{id:'bal',naam:'Balsport',ids:['football','tennis','rugby','hockey']},{id:'ijs',naam:'IJs en water',ids:['speed','short','figure','swimming','winter']},{id:'overig',naam:'Overig',ids:['darts','cycling','olympics','athletics','gym','mma','kickboxing']}];
 const cap=(t:string)=>t.charAt(0).toUpperCase()+t.slice(1);
 const shareUrl=(p:Profile,w?:Weergave)=>location.origin+location.pathname+'#'+shareKey+'='+encodeSelection(p,w);
 const kleur=(sport:string)=>({'--vloer':vloer(sport).vloer,'--inkt':vloer(sport).inkt,'--accent':vloer(sport).accent}) as React.CSSProperties;

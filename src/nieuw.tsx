@@ -8,6 +8,10 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.4',punten:[
+  {icoon:Sparkles,kleur:'var(--rood)',titel:'Kickboksen: Glory',tekst:'Nieuwe sport onder Overig, met Glory. Zet hem aan bij Sporten. Collision 10 in Arnhem staat erin: de voorrondes op Veronica, de hele avond op KIJK.'},
+  {icoon:SlidersHorizontal,kleur:'var(--focus)',titel:'Wielrennen in drie delen',tekst:'Kies los voor de voorjaarsklassiekers, de grote rondes en het WK, en baanwielrennen. Er staan meer klassiekers in, en het EK en WK op de baan.'},
+  {icoon:Tv,kleur:'var(--ok)',titel:'Veronica / KIJK',tekst:'Nieuwe kijkdienst bij Mijn kijkdiensten.'}]},
  {versie:'1.9.3',punten:[
   {icoon:Tv,kleur:'var(--focus)',titel:'Hockey: strafcorner',tekst:'De hockeytekening speelt nu een strafcorner na: aangeven, stoppen, sleeppush en doelpunt. Je ziet hem in de details en bij Uitgelicht; het label STRAFCORNER staat alleen in de details. Met Beperk beweging of de pauzeknop staat hij stil.'}]},
  {versie:'1.9.2',punten:[
