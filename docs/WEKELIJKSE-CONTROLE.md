@@ -16,7 +16,10 @@ Drie geplande controles houden de kalender bij:
 - Geeft de zender bij een meerdaags toernooi de tijd per dag, dan komt er een evenement per uitzenddag (titel van het toernooi, een komma en de dag). Dat geldt ook bij een handmatige zenderwijziging buiten de vaste controle: tijden alleen in `broadcast.note` zetten is niet genoeg, want de app toont ze dan niet als begintijd.
 - Bij tegenstrijdige bronnen gaat de organisator of bond voor; de afwijking wordt gemeld.
 - Tijden in `iso` zijn UTC; de app toont Nederlandse tijd.
-- Veldrijden komt niet in de kalender en hoeft niet als ontbrekend te worden gemeld (besluit maker 7 dec). Wielrennen blijft beperkt tot de weg.
+- Veldrijden komt niet in de kalender en hoeft niet als ontbrekend te worden gemeld (besluit maker 7 dec). Veldlopen (cross, atletiek) is iets anders dan veldrijden en mag wel.
+- Wielrennen (besluit maker 10 dec): de voorjaarsklassiekers horen er altijd in, met alle zenders die ze uitzenden (NOS, HBO Max/Eurosport). Baanwielrennen alleen als het live op een Nederlandse zender of NOS Live te zien is; komt een baanwedstrijd daar niet, dan niet toevoegen of weghalen en melden. Zolang de opties `klassiekers` en `baan` nog niet in `src/data.json` staan (versie 1.9.4 staat dan nog op test), werk je die evenementen bij in `src/data-proef.json` op branch `test`, niet in `main`.
+- Kickboksen (Glory, besluit maker 10 dec): zodra de sport `kickboxing` in `src/data.json` staat, Glory-avonden toevoegen en controleren zoals de andere sporten (bron glorykickboxing.com; zender op talpa.com, kijk.nl/glory of veronicatv.nl). Tot dan staan ze in `src/data-proef.json` op branch `test`.
+- Veronica en KIJK (Talpa) horen bij elke sport bij de zenders die je nakijkt, net als NOS, Ziggo, Viaplay, ESPN en HBO Max. Providernaam `Veronica` of `KIJK`; zet in `broadcast.note` als iets alleen met een los ticket te zien is.
 - Nederlandse deelname staat in het veld `nl` (`text`, `source`, `label`, `checked`). Alleen invullen als een bron de deelnemers noemt, bijvoorbeeld een loting, startlijst of selectie. Geen bron: het veld weglaten.
 
 ## Teksten voor gebruikers (vanaf 23 november 2026)
@@ -32,7 +35,7 @@ Drie geplande controles houden de kalender bij:
 ## Werkwijze
 
 1. Lees `src/data.json` in `main` en selecteer de evenementen waarvan `end` binnen veertien dagen valt, plus alles met status `review` in die periode.
-2. Controleer per sport de kalender bij de bond of organisator en de uitzending in een tv-gids (tvgids.nl, de site van de zender).
+2. Controleer per sport de kalender bij de bond of organisator en de uitzending in een tv-gids (tvgids.nl, de site van de zender, ook Veronica/KIJK).
 3. Werk `src/data.json` bij. Keuken Kampioen Divisie (tag `kkd`, sinds 29 nov): vul speelrondes aan tot veertien dagen vooruit vanaf het programma van de KNVB (https://www.knvb.nl/competities/keuken-kampioen-divisie/programma); Ziggo of KPN voor de zender. Voeg bij meerdaagse toernooien een evenement per uitzenddag toe als de gids dat geeft.
 4. Draai `npm test` en `npx tsc --noEmit`. Zoek in de wijziging naar persoonsnamen; die horen niet in deze openbare repository.
 5. Commit op `main` en push. De workflow publiceert beide versies van de app.
