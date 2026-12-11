@@ -1,1 +1,84 @@
-{"sports":[],"events":[]}
+{
+ "sports": [
+  {
+   "id": "wec",
+   "name": "WEC",
+   "icon": "Timer",
+   "color": "#8a7bb8",
+   "options": [
+    {
+     "id": "lemans",
+     "name": "24 uur van Le Mans"
+    },
+    {
+     "id": "other",
+     "name": "Overige races"
+    },
+    {
+     "id": "imsa",
+     "name": "24 uur van Daytona (IMSA)"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "imsa27-daytona",
+   "sport": "wec",
+   "title": "IMSA • 24 uur van Daytona",
+   "start": "2027-01-28",
+   "end": "2027-01-31",
+   "iso": null,
+   "source": "https://www.daytonainternationalspeedway.com/?p=399",
+   "desc": "Eerste race van het IMSA-seizoen 2027 op Daytona International Speedway. Donderdag 28 januari de kwalificatie, zaterdag 30 januari de start van de race van 24 uur. Max Verstappen maakt hier zijn debuut in de klasse GTD Pro, met een Mercedes-AMG GT3.",
+   "venue": "Daytona International Speedway",
+   "highlight": true,
+   "tags": [
+    "imsa"
+   ],
+   "status": "date",
+   "checked": "2026-12-11",
+   "broadcast": {
+    "provider": "Ziggo Sport",
+    "url": "https://www.gpfans.com/en/f1-news/1093692/f1-max-verstappen-daytona-24-hours-confirmed-announced-2027/",
+    "checked": "2026-12-11",
+    "basis": "rechten",
+    "note": "Live op Ziggo Sport. Het uitzendschema voor 2027 is nog niet bekend."
+   },
+   "duration": null,
+   "nl": {
+    "text": "Max Verstappen rijdt in de klasse GTD Pro, met een Mercedes-AMG GT3.",
+    "source": "https://www.nascar.com/news-media/2026/12/02/max-verstappen-to-compete-in-2027-rolex-24-at-daytona/",
+    "label": "NASCAR.com",
+    "checked": "2026-12-11"
+   },
+   "updated": "2026-12-11"
+  },
+  {
+   "id": "imsa27-daytona-race",
+   "sport": "wec",
+   "title": "IMSA • 24 uur van Daytona, zaterdag",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "iso": "2027-01-30T18:40:00.000Z",
+   "source": "https://www.autoguide.com/auto/manufacturers/mercedes-benz/max-verstappen-will-race-at-the-2027-rolex-24-at-daytona-44643124",
+   "desc": "Start van de race om 13.40 uur plaatselijke tijd (19.40 uur Nederlandse tijd). De finish is 24 uur later, op zondag 31 januari.",
+   "venue": "Daytona International Speedway",
+   "highlight": false,
+   "tags": [
+    "imsa"
+   ],
+   "status": "time",
+   "checked": "2026-12-11",
+   "broadcast": {
+    "provider": "Ziggo Sport",
+    "url": "https://www.gpfans.com/en/f1-news/1093692/f1-max-verstappen-daytona-24-hours-confirmed-announced-2027/",
+    "checked": "2026-12-11",
+    "basis": "rechten",
+    "note": "Live op Ziggo Sport. Het uitzendschema voor 2027 is nog niet bekend."
+   },
+   "duration": 24,
+   "updated": "2026-12-11"
+  }
+ ]
+}

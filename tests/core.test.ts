@@ -39,3 +39,17 @@ test('Nu: voetbalwedstrijd blijft bezig tijdens de standaardduur (Feyenoord – 
  assert.ok(!afgelopen(w,Date.parse('2026-11-29T15:25:00Z')));// blessuretijd
  assert.ok(afgelopen(w,Date.parse('2026-11-29T15:30:00Z')));
 });
+
+test('dagvolgorde 1.9.5: toernooien op de tijd van hun sessie, zonder sessie daarna, dan op tijd',async()=>{
+ const {dagVolgorde}=await import('../src/core.ts');
+ const b={source:'https://x',desc:'',venue:'',highlight:false,status:'date' as const,checked:null,broadcast:null,tags:[]};
+ const kunst={...b,id:'k',sport:'figure',title:'GP-finale',start:'2026-12-10',end:'2026-12-12',iso:null};
+ const darts={...b,id:'d',sport:'darts',title:'WK Darts',start:'2026-12-11',end:'2027-01-03',iso:null};
+ const schaats={...b,id:'s',sport:'speed',title:'World Cup Stavanger',start:'2026-12-11',end:'2026-12-13',iso:null};
+ const dSes={...b,id:'d1',sport:'darts',title:'WK Darts, vrijdag',start:'2026-12-11',end:'2026-12-11',iso:'2026-12-11T19:00:00.000Z'};
+ const sSes={...b,id:'s1',sport:'speed',title:'World Cup Stavanger, vrijdag',start:'2026-12-11',end:'2026-12-11',iso:'2026-12-11T15:45:00.000Z'};
+ const voetbal={...b,id:'v',sport:'football',title:'A – B',start:'2026-12-11',end:'2026-12-11',iso:'2026-12-11T19:00:00.000Z'};
+ const alle=[kunst,darts,schaats,dSes,sSes,voetbal];
+ assert.deepEqual(dagVolgorde([kunst,darts,schaats,voetbal,sSes,dSes],'2026-12-11',alle).map(e=>e.id),['s','d','k','s1','v','d1']);
+ assert.deepEqual(dagVolgorde([kunst,darts,schaats],'2026-12-12',alle).map(e=>e.id),['k','d','s']);
+});

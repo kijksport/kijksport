@@ -8,6 +8,10 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.5',punten:[
+  {icoon:CalendarClock,kleur:'var(--focus)',titel:'Vandaag op volgorde van uitzending',tekst:'Toernooien staan nu op de tijd van hun uitzending van die dag. Wat al bezig is, staat dus boven wat later begint.'},
+  {icoon:Target,kleur:'var(--rood)',titel:'Uitgelicht: wat nu op tv is',tekst:'Is er iets bezig met een uitzending, dan staat dat bij Uitgelicht. Daarna komt pas het eerstvolgende moment.'},
+  {icoon:Flag,kleur:'var(--ok)',titel:'24 uur van Daytona',tekst:'Met Max Verstappen, eind januari op Ziggo Sport. Je vindt hem bij WEC, als optie 24 uur van Daytona (IMSA).'}]},
  {versie:'1.9.4',punten:[
   {icoon:Sparkles,kleur:'var(--rood)',titel:'Kickboksen: Glory',tekst:'Nieuwe sport onder Overig, met Glory. Zet hem aan bij Sporten. Collision 10 in Arnhem staat erin: de voorrondes op Veronica, de hele avond op KIJK.'},
   {icoon:SlidersHorizontal,kleur:'var(--focus)',titel:'Wielrennen in drie delen',tekst:'Kies los voor de voorjaarsklassiekers, de grote rondes en het WK, en baanwielrennen. Er staan meer klassiekers in, en het EK en WK op de baan.'},

@@ -255,6 +255,13 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.5 (test, 11 dec)
+
+- Volgorde van een dag (`dagVolgorde` in `src/core.ts`): eerst toernooien zonder eigen tijd met een sessie die dag, op de tijd van die sessie; dan de overige toernooien zonder tijd; dan alles met een tijd. Geldt voor Vandaag en voor een dag uit de weekstrook (KNTD-45).
+- Uitgelicht: na een hoogtepunt met tijd komt nu eerst een moment dat bezig is en een uitzending heeft, daarna pas het eerstvolgende moment (KNTD-45).
+- WEC krijgt de optie 24 uur van Daytona (`imsa`). Proefkalender: het toernooi (28–31 jan 2027) en de race (za 30 jan, 19.40 uur Nederlandse tijd), Ziggo Sport. Tijd van de kwalificatie nog niet opgenomen (KNTD-44).
+- Besluit van de maker (11 dec): F1 in Parcours-stijl (branch `f1-parcours`, 1.10.0) wordt niet verder ontwikkeld. Speelveld blijft het enige ontwerp.
+
 ## Live 10 december 2026: KijkSport 1.9.4
 
 - Nieuwe sport Kickboksen met de optie Glory, direct na MMA onder Overig. Standaard uit, net als MMA. Tekening: ring van bovenaf met touwen en een rode en blauwe hoek (stilstaand).
