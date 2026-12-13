@@ -25,6 +25,10 @@ const esc=(s:string)=>s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;
 const stamp=(s:string)=>new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
 function fold(s:string){let result='',line='',bytes=0;for(const c of s){const size=new TextEncoder().encode(c).length;if(bytes+size>75){result+=line+'\r\n';line=' ';bytes=1}line+=c;bytes+=size}return result+line}
 /** Afgelopen: geschatte eindtijd (start plus duur) voorbij; zonder tijd pas na de laatste dag. */
+/** Volgorde van één dag (1.9.5). Eerst toernooien zonder eigen tijd die die dag een sessie met tijd hebben, op de tijd van die sessie;
+ * dan de overige toernooien zonder tijd (begindatum, dan titel); dan alles met een tijd, op tijd. `alle` is de hele kalender, voor het vinden van sessies. */
+export function sessieTijd(m:Event,dag:string,alle:Event[]){let t:string|null=null;if(m.iso||m.start===m.end)return null;for(const c of alle)if(c.id!==m.id&&c.sport===m.sport&&c.iso&&c.start===dag&&c.status!=='cancelled'&&c.start>=m.start&&c.start<=m.end&&c.title.startsWith(m.title)&&(!t||c.iso<t))t=c.iso;return t}
+export function dagVolgorde(es:Event[],dag:string,alle:Event[]){const k=(e:Event)=>e.iso?'2'+e.iso:(s=>s?'0'+s:'1')(sessieTijd(e,dag,alle));return es.map((e,i)=>({e,i,k:k(e)})).sort((a,b)=>a.k.localeCompare(b.k)||a.i-b.i).map(x=>x.e)}
 export function afgelopen(e:Event,now:number,today=day(new Date(now))){return e.iso?Date.parse(e.iso)+duur(e).uren*36e5<=now:e.end<today}
 /** Sessies van hetzelfde raceweekend: zelfde baan en hooguit drie dagen verschil. Dezelfde baan staat ook in andere jaren op de kalender. */
 export function zelfdeWeekend(e:Event,x:Event){const d=(s:string)=>Date.parse(s+'T12:00:00Z')/864e5;return Math.abs(d(x.start)-d(e.start))<=3}

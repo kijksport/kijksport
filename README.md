@@ -255,6 +255,19 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 13 december 2026: KijkSport 1.9.5
+
+- 1.9.5 live voor de testers (akkoord van de maker, 13 dec; functionele smoketest in desktop-Chrome: GO). De proefkalender (24 uur van Daytona) staat nu in `src/data.json`; het EK veldlopen is daaruit verwijderd; `src/data-proef.json` is weer leeg.
+
+## KijkSport 1.9.5 (test, 11 dec; bijgewerkt 13 dec)
+
+- 13 dec, besluit van de maker: veldlopen hoort niet in KijkSport; bij atletiek alleen stadionatletiek. Nieuw in `src/data-proef.json`: lijst `weg` met ids die `src/kalender.ts` uit `data.json` weglaat (alleen op test). Nu: `ath26-ekcross` (EK veldlopen). Bij livegang die evenementen uit `data.json` verwijderen en `weg` leegmaken.
+- 13 dec: nieuwe tekeningen voor Glory (`Ring`) en MMA (`Kooi`) in `src/velden.tsx`, op verzoek van de maker direct gebouwd om te testen (KNTD-47). Lichte stijl als zwemmen en kunstschaatsen, gedeelde achtergrondtint `#e3dacd` voor de vechtsporten. Glory: lowkick van rood, knie van blauw. MMA: takedown en submissie tegen de kooi. Twee labels per sport, als tv-bijschrift. Cachenaam `speelveld-v38`.
+- Volgorde van een dag (`dagVolgorde` in `src/core.ts`): eerst toernooien zonder eigen tijd met een sessie die dag, op de tijd van die sessie; dan de overige toernooien zonder tijd; dan alles met een tijd. Geldt voor Vandaag en voor een dag uit de weekstrook (KNTD-45).
+- Uitgelicht: na een hoogtepunt met tijd komt nu eerst een moment dat bezig is en een uitzending heeft, daarna pas het eerstvolgende moment (KNTD-45).
+- WEC krijgt de optie 24 uur van Daytona (`imsa`). Proefkalender: het toernooi (28–31 jan 2027) en de race (za 30 jan, 19.40 uur Nederlandse tijd), Ziggo Sport. Tijd van de kwalificatie nog niet opgenomen (KNTD-44).
+- Besluit van de maker (11 dec): F1 in Parcours-stijl (branch `f1-parcours`, 1.10.0) wordt niet verder ontwikkeld. Speelveld blijft het enige ontwerp.
+
 ## Live 10 december 2026: KijkSport 1.9.4
 
 - Nieuwe sport Kickboksen met de optie Glory, direct na MMA onder Overig. Standaard uit, net als MMA. Tekening: ring van bovenaf met touwen en een rode en blauwe hoek (stilstaand).
