@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 13 december 2026: KijkSport 1.9.5
+
+- 1.9.5 live voor de testers (akkoord van de maker, 13 dec; functionele smoketest in desktop-Chrome: GO). De proefkalender (24 uur van Daytona) staat nu in `src/data.json`; het EK veldlopen is daaruit verwijderd; `src/data-proef.json` is weer leeg.
+
 ## KijkSport 1.9.5 (test, 11 dec; bijgewerkt 13 dec)
 
 - 13 dec, besluit van de maker: veldlopen hoort niet in KijkSport; bij atletiek alleen stadionatletiek. Nieuw in `src/data-proef.json`: lijst `weg` met ids die `src/kalender.ts` uit `data.json` weglaat (alleen op test). Nu: `ath26-ekcross` (EK veldlopen). Bij livegang die evenementen uit `data.json` verwijderen en `weg` leegmaken.
