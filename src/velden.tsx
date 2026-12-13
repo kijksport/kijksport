@@ -55,8 +55,8 @@ export const veld:Record<string,{vloer:string;inkt:string;accent:string;plaat:st
  darts:{vloer:'#201c1a',inkt:'#fff',accent:'#e0523f',plaat:'Bord met twintig vakken, 20 bovenaan'},
  athletics:{vloer:'#b3432e',inkt:'#fff',accent:'#d9603f',plaat:'Atletiekbaan met acht banen'},
  gym:{vloer:'#d9c8a2',inkt:'#2c2414',accent:'#b08a3c',plaat:'Vloer van 12 bij 12 meter'},
- mma:{vloer:'#1c1c21',inkt:'#fff',accent:'#b06fc4',plaat:'Achthoekige kooi'},
- kickboxing:{vloer:'#17181c',inkt:'#fff',accent:'#d8a03a',plaat:'Ring van bovenaf: vier touwen, een rode en een blauwe hoek'},
+ mma:{vloer:'#e3dacd',inkt:'#2a2331',accent:'#b06fc4',plaat:'Achthoekige kooi van bovenaf: een takedown en een submissie'},
+ kickboxing:{vloer:'#e3dacd',inkt:'#2a2331',accent:'#d8a03a',plaat:'Ring van bovenaf: een lowkick van rood, een knie van blauw'},
  olympics:{vloer:'#a83f2c',inkt:'#fff',accent:'#d9603f',plaat:'Atletiekbaan met acht banen'},
  winter:{vloer:'#e9f1f6',inkt:'#12314d',accent:'#3f8fc9',plaat:'Skipiste met slalompoorten'},
  rugby:{vloer:'#27683a',inkt:'#fff',accent:'#3f9a58',plaat:'Veld van 100 meter met twee doelgebieden'},
@@ -338,13 +338,74 @@ function Atletiek({play}:S){const baan=(r:number)=>`M125 ${150+r}H275A${r} ${r} 
  {kleur.map((k,i)=><Dot key={i} at={[150+i*9,150+59.5+i*7]} path={baan(59.5+i*7)} dur={11+i*.55} begin={-i*.9} play={play}><circle r="3.4" fill={k} stroke="#5a1f14" strokeWidth=".8"/></Dot>)}
 </>}
 function Turnvloer(){return <><rect width="400" height="300" fill="#8f9aa3"/><rect x="85" y="35" width="230" height="230" fill="#3a66ad"/><rect x="100" y="50" width="200" height="200" fill="#d9c8a2" stroke={W} strokeWidth="3"/><path d="M100 50L300 250" stroke="#c5b288" strokeWidth="1.2" strokeDasharray="5 5"/></>}
-function Kooi(){const p=Array.from({length:8},(_,i)=>{const a=(22.5+i*45)*Math.PI/180;return (200+112*Math.cos(a)).toFixed(1)+' '+(150+112*Math.sin(a)).toFixed(1)}).join('L');return <><rect width="400" height="300" fill="#1c1c21"/><path d={'M'+p+'Z'} fill="#d3d6d9" stroke="#0c0c0e" strokeWidth="7"/><circle cx="200" cy="150" r="30" fill="none" stroke="#9aa0a6" strokeWidth="1.4"/>{Array.from({length:8},(_,i)=>{const a=(22.5+i*45)*Math.PI/180;return <circle key={i} cx={200+112*Math.cos(a)} cy={150+112*Math.sin(a)} r="5.5" fill={i===0?'#e33e3e':i===4?'#2a7fc2':'#3b3b42'}/>})}</>}
 /** Sporthalvloer: de lijnen van meerdere sporten door elkaar, zoals in elke gymzaal. */
 /** Testbeeld voor een dag zonder uitzendingen: kleurbalken met Geen uitzending. */
 export function Testbeeld(){const b=['#f4f6f2','#ffd23f','#33d1d1','#33d17a','#d14fd1','#ff4d5e','#2f5bd9'];return <svg className="testbeeld" viewBox="0 0 400 220" aria-hidden="true"><rect width="400" height="220" fill="#11161b"/>{b.map((c,i)=><rect key={c} x={i*400/7} y="0" width={400/7+.5} height="150" fill={c}/>)}{['#2f5bd9','#11161b','#d14fd1','#11161b','#33d1d1','#11161b','#f4f6f2'].map((c,i)=><rect key={i} x={i*400/7} y="150" width={400/7+.5} height="22" fill={c}/>)}<rect x="0" y="172" width="400" height="48" fill="#11161b"/><rect x="95" y="58" width="210" height="44" rx="8" fill="#11161b"/><text x="200" y="88" textAnchor="middle" fontSize="20" fontWeight="800" fill="#f4f6f2" style={{fontStretch:'85%'}}>GEEN UITZENDING</text></svg>}
 export function Hallijnen(){return <g fill="none" strokeWidth="2"><rect x="20" y="24" width="360" height="252" stroke="#f6f8f4"/><path d="M200 24V276" stroke="#f6f8f4"/><circle cx="200" cy="150" r="34" stroke="#f6f8f4"/><rect x="62" y="60" width="276" height="180" stroke="#e0a800"/><path d="M62 150H338M154 60V240M246 60V240" stroke="#e0a800"/><path d="M20 80A72 72 0 0 1 20 220M380 80A72 72 0 0 0 380 220" stroke="#e33e3e"/><rect x="20" y="108" width="62" height="84" stroke="#e33e3e"/><rect x="318" y="108" width="62" height="84" stroke="#e33e3e"/><rect x="104" y="42" width="192" height="216" stroke="#2456b8"/><path d="M104 114H296M104 186H296" stroke="#2456b8"/></g>}
 /** Kickboksring van bovenaf: canvas, vier touwen, hoekkussens rood, blauw en twee neutrale hoeken. Stilstaand, net als de kooi. */
-function Ring(){const a=140,b=260,t=90,o=210,hoek=[[a,t,'#e33e3e'],[b,o,'#2a7fc2'],[b,t,'#f6f8f4'],[a,o,'#f6f8f4']] as const;return <><rect width="400" height="300" fill="#17181c"/><rect x={a-14} y={t-14} width={b-a+28} height={o-t+28} fill="#2a2c33"/><rect x={a} y={t} width={b-a} height={o-t} fill="#e9e4da"/>{[0,1,2,3].map(i=>{const d=i*3;return <rect key={i} x={a+d} y={t+d} width={b-a-2*d} height={o-t-2*d} fill="none" stroke={i===0?'#d8a03a':'#f6f8f4'} strokeWidth="2" strokeOpacity={i===0?1:.9}/>})}{hoek.map(([x,y,k],i)=><rect key={i} x={x-9} y={y-9} width="18" height="18" rx="3" fill={k} stroke="#0c0c0e" strokeWidth="1.5"/>)}<circle cx="200" cy="150" r="16" fill="none" stroke="#b9b1a2" strokeWidth="1.4"/></>}
+/** Vechtsporten (Glory en MMA): zelfde lichte stijl als zwemmen en kunstschaatsen, met één gedeelde achtergrondtint.
+ * Twee vechters van bovenaf (rood en blauw) draaien om elkaar heen; bij een actie verschijnt het label, zoals een tv-bijschrift. */
+const VT='#e3dacd',VI='#2a2331',VF='Bricolage Grotesque Variable, sans-serif';
+function Vechter({kleur,spiegel}:{kleur:string;spiegel?:boolean}){return <g transform={spiegel?'scale(-1.4 1.4)':'scale(1.4)'}>
+ <ellipse rx="7.5" ry="12.5" fill="#e9c4a2" stroke="#8a5d40" strokeWidth=".6"/>
+ <rect x="-6.5" y="-9" width="9" height="18" rx="4" fill={kleur} opacity=".9"/>
+ <circle cx="3" r="5.6" fill="#7a4a2c" stroke="#3b2414" strokeWidth=".5"/>
+ <circle cx="10.5" cy="-7" r="4.3" fill={kleur} stroke="#1b1620" strokeWidth=".7"/><circle cx="9.5" cy="7.5" r="4.3" fill={kleur} stroke="#1b1620" strokeWidth=".7"/></g>}
+/** Tijdvenster [van,tot] als opacity-animatie; stil beeld: zichtbaar als `stil`. */
+function Venster({van,tot,T,play,stil,children}:{van:number;tot:number;T:number;play:boolean;stil:boolean;children:ReactNode}){const f=(a:number)=>Math.max(0,Math.min(1,a)).toFixed(3);
+ return <g opacity={play?0:stil?1:0}>{play&&<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes={`0;${f(van)};${f(van+.015)};${f(tot-.015)};${f(tot)};1`} dur={T+'s'} repeatCount="indefinite"/>}{children}</g>}
+function Bijschrift({x,y,t,kleur}:{x:number;y:number;t:string;kleur:string}){const b=t.length*6.6+22;return <g><rect x={x-b/2} y={y-10} width={b} height="20" rx="10" fill={VI}/><circle cx={x-b/2+10} cy={y} r="3.6" fill={kleur}/><text x={x+5} y={y+4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily={VF}>{t}</text></g>}
+function Treffer({x,y}:{x:number;y:number}){return <path transform={`translate(${x} ${y})`} d="M0 -8L2.2 -2.6L8 -3L3.4 .8L6 6.4L0 3L-6 6.4L-3.4 .8L-8 -3L-2.2 -2.6Z" fill="#e0a800" stroke="#fff" strokeWidth=".8"/>}
+
+/** Glory: ring van bovenaf met vier touwen en een rode en blauwe hoek. Rood geeft een lowkick, blauw antwoordt met een knie. */
+function Ring({play,mini}:S){const T=10,a=112,b=288,t=66,o=242,cx=200,cy=154,R='#d8343c',B='#2b6fc0';
+ const hoek=[[a,t,R],[b,o,B],[b,t,W],[a,o,W]] as const;
+ // Draaien om elkaar heen: de hele paar-groep draait om het midden; de vechters kijken elkaar altijd aan.
+ const draai='0;35;35;-20;-20;0';const kt='0;.28;.44;.58;.74;1';
+ const afstand=(teken:number)=>`${teken*48} 0;${teken*48} 0;${teken*35} 0;${teken*48} 0;${teken*35} 0;${teken*48} 0;${teken*48} 0`,akt='0;.26;.3;.42;.62;.72;1';
+ return <>
+ <rect width="400" height="300" fill={VT}/>
+ <rect x={a-20} y={t-20} width={b-a+40} height={o-t+40} rx="6" fill={VI}/>
+ <rect x={a} y={t} width={b-a} height={o-t} fill="#f4efe6"/>
+ <rect x={a+18} y={t+18} width={b-a-36} height={o-t-36} fill="none" stroke="#e2d8c8" strokeWidth="1.2"/>
+ <circle cx={cx} cy={cy} r="24" fill="none" stroke="#d8a03a" strokeWidth="1.4" opacity=".55"/>
+ {[0,1,2,3].map(i=>{const d=-10+i*3.4;return <rect key={i} x={a+d} y={t+d} width={b-a-2*d} height={o-t-2*d} fill="none" stroke={i===0?'#d8a03a':'#fbf8f2'} strokeWidth="2.2"/>})}
+ {hoek.map(([x,y,k],i)=><rect key={i} x={x-12} y={y-12} width="16" height="16" rx="3" transform={`translate(${x<cx?-2:6} ${y<cy?-2:6})`} fill={k} stroke={VI} strokeWidth="1.5"/>)}
+ <g transform={`translate(${cx} ${cy}) rotate(${play?0:28})`}>{play&&<animateTransform attributeName="transform" type="rotate" values={draai} keyTimes={kt} dur={T+'s'} repeatCount="indefinite" additive="sum"/>}
+  <g transform={play?undefined:'translate(-35 0)'}>{play&&<animateTransform attributeName="transform" type="translate" values={afstand(-1)} keyTimes={akt} dur={T+'s'} repeatCount="indefinite"/>}<Vechter kleur={R}/></g>
+  <g transform={play?undefined:'translate(35 0)'}>{play&&<animateTransform attributeName="transform" type="translate" values={afstand(1)} keyTimes={akt} dur={T+'s'} repeatCount="indefinite"/>}<Vechter kleur={B} spiegel/></g>
+  <Venster van={.27} tot={.43} T={T} play={play} stil><path d="M-28 13Q-2 36 24 14" fill="none" stroke={R} strokeWidth="2.4" strokeDasharray="4 3" strokeLinecap="round"/><Treffer x={27} y={15}/></Venster>
+  <Venster van={.61} tot={.73} T={T} play={play} stil={false}><path d="M26 5L-17 3" fill="none" stroke={B} strokeWidth="2.4" strokeDasharray="4 3" strokeLinecap="round"/><Treffer x={-20} y={3}/></Venster>
+ </g>
+ {!mini&&<><Venster van={.27} tot={.43} T={T} play={play} stil><Bijschrift x={cx} y={34} t="Lowkick" kleur={R}/></Venster>
+  <Venster van={.61} tot={.73} T={T} play={play} stil={false}><Bijschrift x={cx} y={34} t="Knie" kleur={B}/></Venster>
+  <g transform="translate(200 280)"><rect x="-34" y="-9" width="68" height="18" rx="5" fill={VI}/><text y="3.8" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff" fontFamily={VF}>RONDE 1 · 3:00</text></g></>}
+</>}
+
+/** MMA: achthoekige kooi van bovenaf. Blauw duikt in voor een takedown en drukt rood tegen de kooi; daarna een submissie. */
+function Kooi({play,mini}:S){const T=11,cx=200,cy=152,r=118,R='#d8343c',B='#2b6fc0';
+ const hoek=(i:number,rr:number)=>{const g=(22.5+i*45)*Math.PI/180;return [cx+rr*Math.cos(g),cy+rr*Math.sin(g)] as const};
+ const acht=(rr:number)=>'M'+Array.from({length:8},(_,i)=>hoek(i,rr).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+ // Fase 1 draaien, fase 2 takedown (blauw naar rood, samen naar de kooi), fase 3 submissie tegen de kooi, dan terug.
+ const kt='0;.25;.34;.44;.78;.88;1';
+ const rood=`-46 0;-46 0;-46 0;-86 0;-86 0;-46 0;-46 0`,blauw=`46 0;46 0;-8 0;-58 0;-62 0;46 0;46 0`;
+ return <>
+ <rect width="400" height="300" fill={VT}/>
+ <path d={acht(r+12)} fill={VI}/>
+ <path d={acht(r)} fill="#eef0f1" stroke="#fbfbfa" strokeWidth="2"/>
+ <path d={acht(r-3)} fill="none" stroke="#9aa3ab" strokeWidth="1" strokeDasharray="2 3"/>
+ <circle cx={cx} cy={cy} r="30" fill="none" stroke="#b06fc4" strokeWidth="1.4" opacity=".55"/>
+ {Array.from({length:8},(_,i)=>{const [x,y]=hoek(i,r+6);return <circle key={i} cx={x} cy={y} r="4.8" fill={i===0?B:i===4?R:'#4a4352'} stroke="#fbfbfa" strokeWidth="1"/>})}
+ <g transform={`translate(${cx} ${cy}) rotate(${play?0:-8})`}>{play&&<animateTransform attributeName="transform" type="rotate" values="0;40;0;-8;-8;0;0" keyTimes={kt} dur={T+'s'} repeatCount="indefinite" additive="sum"/>}
+  <g transform={play?undefined:'translate(-86 0)'}>{play&&<animateTransform attributeName="transform" type="translate" values={rood} keyTimes={kt} dur={T+'s'} repeatCount="indefinite"/>}<Vechter kleur={R}/></g>
+  <Venster van={.25} tot={.44} T={T} play={play} stil={false}><path d="M28 0L-26 0" fill="none" stroke={B} strokeWidth="2.4" strokeDasharray="4 3" strokeLinecap="round"/><path d="M-26 0l7 -4.5v9z" fill={B}/></Venster>
+  <g transform={play?undefined:'translate(-62 0)'}>{play&&<animateTransform attributeName="transform" type="translate" values={blauw} keyTimes={kt} dur={T+'s'} repeatCount="indefinite"/>}<Vechter kleur={B} spiegel/></g>
+  <Venster van={.46} tot={.78} T={T} play={play} stil><circle cx="-74" cy="0" r="30" fill="none" stroke="#b06fc4" strokeWidth="2">{play&&<animate attributeName="r" values="24;34;24" dur="1.2s" repeatCount="indefinite"/>}</circle></Venster>
+ </g>
+ {!mini&&<><Venster van={.25} tot={.45} T={T} play={play} stil={false}><Bijschrift x={cx} y={20} t="Takedown" kleur={B}/></Venster>
+  <Venster van={.46} tot={.78} T={T} play={play} stil><Bijschrift x={cx} y={20} t="Submissie" kleur={B}/></Venster>
+  <g transform="translate(200 286)"><rect x="-34" y="-9" width="68" height="18" rx="5" fill={VI}/><text y="3.8" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff" fontFamily={VF}>RONDE 1 · 5:00</text></g></>}
+</>}
 function Sporthal(){return <><rect width="400" height="300" fill="#c69a5a"/>{Array.from({length:10},(_,i)=><path key={i} d={`M0 ${15+i*30}H400`} stroke="#b88a4a" strokeWidth="1"/>)}<Hallijnen/></>}
 
 /** Het veld van een sport. `detail` toont extra aanduidingen (sectoren, kompas); `mini` laat fijne details weg. */
@@ -375,7 +436,7 @@ export function Veld({sport,event,play=false,mini,detail,className,vlag='uit',vl
   kompas=detail?hoeken.reduce((a,b)=>vrij(b)>vrij(a)+4?b:a):[x+w-16,y+16]}
  const mland=!c&&event?motorLand(event):null;
  const vurl=detail&&vlag!=='uit'?(c?vlagUrl(landVan[key!]):mland?vlagUrl(mland):null):null;
- const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='figure'?<Kunstschaatsen {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p} detail={detail}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi/>:sport==='kickboxing'?<Ring/>:<Sporthal/>;
+ const body=c?<Circuit key={ronde} c={c} detail={detail} kompas={kompas} vb={vbn} reserve={reserve} vlag={null} doorzicht={!!vurl} sessie={ses} licht={lt} laag={laag} {...p}/>:sport==='f1'||sport==='motogp'||sport==='wec'?<Startgrid soort={sport} doorzicht={!!vurl} {...p}/>:sport==='football'?<Voetbal {...p}/>:sport==='tennis'?<Tennis {...p}/>:sport==='swimming'?<Zwembad pool={event?.pool} {...p}/>:sport==='speed'?<Langebaan {...p}/>:sport==='short'?<Shorttrack {...p}/>:sport==='figure'?<Kunstschaatsen {...p}/>:sport==='darts'?<Dartbord {...p}/>:sport==='cycling'?<Wielrennen {...p}/>:sport==='athletics'||sport==='olympics'?<Atletiek {...p}/>:sport==='rugby'?<Rugby {...p}/>:sport==='hockey'?<Hockey {...p} detail={detail}/>:sport==='winter'?<Piste {...p}/>:sport==='gym'?<Turnvloer/>:sport==='mma'?<Kooi {...p}/>:sport==='kickboxing'?<Ring {...p}/>:<Sporthal/>;
  const svg=<svg ref={ref} className={'veld '+(className||'')} viewBox={vb} preserveAspectRatio={c||sport==='darts'?'xMidYMid meet':'xMidYMid slice'} style={{background:vurl?'transparent':c?'#26323c':vloer(sport).vloer}} aria-hidden="true" focusable="false">{body}</svg>;
  // Vlag als eigen laag over het hele vlak, de baan erboven.
  if(vurl)return <div className="veld-stapel" style={c?undefined:{background:vloer(sport).vloer}}><svg className="vlag-laag" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><Vlag url={vurl} vb={[0,0,400,300]} wapper={vlag==='wapperend'} sterkte={vlagSterkte}/></svg>{svg}</div>;
