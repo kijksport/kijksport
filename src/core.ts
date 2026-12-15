@@ -7,17 +7,23 @@ export type Event = {id:string;sport:string;title:string;start:string;end:string
  updated?:string;previous?:string};
 export type Sport={id:string;name:string;icon:string;color:string;options:{id:string;name:string}[]};
 export const zone='Europe/Amsterdam';
-export const day=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+// Snelheid (1.9.7): een datumopmaak aanmaken is duur en gebeurde bij elke datum op het scherm opnieuw. Nu één keer per soort.
+const opmaken=new Map<string,Intl.DateTimeFormat>();
+export function opmaak(taal:string,opts:Intl.DateTimeFormatOptions){const k=taal+JSON.stringify(opts);let f=opmaken.get(k);if(!f){f=new Intl.DateTimeFormat(taal,opts);opmaken.set(k,f)}return f}
+const dagOpmaak=opmaak('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+export const day=(d=new Date())=>dagOpmaak.format(d);
 export const addDays=(s:string,n:number)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-export const time=(iso:string)=>new Intl.DateTimeFormat('nl-NL',{timeZone:zone,hour:'2-digit',minute:'2-digit'}).format(new Date(iso));
-export const label=(s:string,opts:Intl.DateTimeFormatOptions={day:'numeric',month:'long'})=>new Intl.DateTimeFormat('nl-NL',{timeZone:zone,...opts}).format(new Date(s+'T12:00:00Z'));
+export const time=(iso:string)=>opmaak('nl-NL',{timeZone:zone,hour:'2-digit',minute:'2-digit'}).format(new Date(iso));
+export const label=(s:string,opts:Intl.DateTimeFormatOptions={day:'numeric',month:'long'})=>opmaak('nl-NL',{timeZone:zone,...opts}).format(new Date(s+'T12:00:00Z'));
 export const occurs=(e:Event,s:string)=>e.start<=s&&e.end>=s;
-export const sortEvents=(es:Event[])=>[...es].sort((a,b)=>a.start.localeCompare(b.start)||(a.iso||'z').localeCompare(b.iso||'z')||a.title.localeCompare(b.title));
+// Zelfde volgorde als localeCompare zonder taal, maar met één gedeelde vergelijker.
+const vergelijk=new Intl.Collator().compare;
+export const sortEvents=(es:Event[])=>[...es].sort((a,b)=>vergelijk(a.start,b.start)||vergelijk(a.iso||'z',b.iso||'z')||vergelijk(a.title,b.title));
 export function amsterdamUTC(local:string){
  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(local))throw Error('Kies een geldig tijdstip.');
  local=local.slice(0,16);
  const target=Date.parse(local+'Z');let guess=target;
- const parts=(n:number)=>{const p=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(n));return p.replace(' ','T')};
+ const parts=(n:number)=>{const p=opmaak('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(n));return p.replace(' ','T')};
  for(let i=0;i<4;i++){const delta=target-Date.parse(parts(guess)+'Z');if(!delta)return new Date(guess).toISOString();guess+=delta}
  throw Error('Dit tijdstip bestaat niet door de overgang naar zomertijd.');
 }
