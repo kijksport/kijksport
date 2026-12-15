@@ -312,12 +312,12 @@ svg.kaal{background:transparent!important}svg.kaal>g:first-child{display:none}
 .blad.smal .blad-inhoud{gap:0}.blad.smal .blad-inhoud>*{margin-bottom:14px}.blad.smal .blad-inhoud>.hulp{margin-bottom:0}.blad.smal .blad-inhoud>.hulp:last-of-type{margin-bottom:16px}
 
 /* Dartbord in de hoek van een dartskaart */
-.g.met-bord{position:relative;overflow:hidden;min-height:250px}
+.g.met-bord{position:relative;overflow:hidden;min-height:304px}
 .g.met-bord>.g-kop,.g.met-bord>.g-open{position:relative;z-index:1}
 .g.met-bord>.g-kop{margin-right:-4px}
 .g.met-bord .g-open>*:not(.splits){max-width:62%}
 .g.met-bord .splits{max-width:62%}
-.darts-hoek{position:absolute;right:-74px;top:40px;width:230px;height:230px;pointer-events:none}
+.darts-hoek{position:absolute;right:-74px;top:40px;width:230px;height:264px;pointer-events:none}
 .bijgewerkt{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:.78rem;font-weight:700;color:var(--ink)}
 .bijgewerkt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 /* Weekstrook */

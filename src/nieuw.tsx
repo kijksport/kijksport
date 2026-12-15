@@ -8,6 +8,9 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.8',punten:[
+  {icoon:Sparkles,kleur:'var(--focus)',titel:'Alleen de zender',tekst:'Bij een uitzending staat nu alleen de naam van de zender.'},
+  {icoon:Sparkles,kleur:'#ff3d4f',titel:'Darts: 180',tekst:'Zitten alle drie de pijlen in de triple 20, dan verschijnt 180 bij het dartbord.'}]},
  {versie:'1.9.7',punten:[
   {icoon:Sparkles,kleur:'var(--focus)',titel:'Opent vlotter',tekst:'De app start sneller, ook bij slecht bereik. Wat je ziet en kunt instellen blijft hetzelfde.'}]},
  {versie:'1.9.6',punten:[

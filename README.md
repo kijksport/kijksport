@@ -255,6 +255,16 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 15 december 2026: KijkSport 1.9.8
+
+- 1.9.8 live voor de testers (akkoord van de maker, 15 dec). Alleen weergave; geen wijziging in de kalender. Cachenaam `speelveld-v43`.
+
+## KijkSport 1.9.8 (test, 15 dec): zendernaam en darts-180
+
+- Zenderregel (`providerLine` in `src/viewing.ts`): alleen zendernamen, zonder "(rechtenhouder)". De uitleg dat een zender alleen op de uitzendrechten berust, blijft bij de details en de kaart staan (`opRechtenBasis`).
+- Darts (`src/velden.tsx`): het witte inslagrondje bij de pijlen is weg. Nieuw onderdeel `Honderdtachtig`: zodra de derde pijl in het bord zit, verschijnt "180" (onder het bord in de kaart, rechts naast het grote bord bij Uitgelicht en de details, klein onder het bord in de tegel bij Wanneer op tv; daar staat het bord iets kleiner en hoger). Hoekbord iets hoger (230×264), kaart met bord minimaal 304 px.
+- Cachenaam `speelveld-v43`.
+
 ## Live 15 december 2026: KijkSport 1.9.7
 
 - 1.9.7 live voor de testers (akkoord van de maker, 15 dec). Alleen snelheid; geen wijziging in kalender of schermen. Cachenaam `speelveld-v42`.

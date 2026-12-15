@@ -9,7 +9,7 @@ import packageInfo from '../package.json';
 import {type Event,type Sport,type Settings,type Profile,type Reminder,day,addDays,time,label,occurs,sortEvents,afgelopen,dagVolgorde,duur,zelfdeWeekend,calendar,defaults,repairSettings,amsterdamUTC} from './core';
 import {laad,bewaar as bewaarOpslag,leesReserve,terugzetten,type Geladen} from './opslag';
 import {Nieuw,nieuwTonen} from './nieuw';
-import {services,viewingAccess,accessLabels,tvPerSport,providerLine,viewingOptions} from './viewing';
+import {services,viewingAccess,accessLabels,tvPerSport,providerLine,viewingOptions,opRechtenBasis} from './viewing';
 import {encodeSelection,decodeSelection,decodeWeergave,shareKey} from './share';
 import {sportFacts} from './sportfacts';
 import {km} from './circuit';
@@ -167,9 +167,9 @@ function App(){
  function zetTerug(r:typeof reserves[number]){if(!confirm('Kijklijst en voorkeuren terugzetten naar de stand van '+label(r.datum,{weekday:'long',day:'numeric',month:'long'})+'? De huidige stand blijft als reservekopie bewaard.'))return;try{const t=terugzetten(opslag(),r,sports);bewaarOpslag(opslag(),t,packageInfo.version,day(),true);location.reload()}catch{notify('Terugzetten is niet gelukt.')}}
  function exportEvents(es:Event[]){if(!es.length){notify('Bewaar eerst een evenement in je kijklijst.');return}try{download('KijkSport.ics',calendar(es,p.reminders),'text/calendar;charset=utf-8');notify('Agenda gedownload. Open het bestand en voeg het toe aan je agenda.')}catch(e){notify((e as Error).message)}}
  const bewaar=(e:Event)=><button className={'bewaar'+(favorites.includes(e.id)?' aan':'')} aria-pressed={favorites.includes(e.id)} aria-label={(favorites.includes(e.id)?'Verwijder uit':'Bewaar in')+' kijklijst: '+e.title} onClick={()=>favorite(e)}><Bookmark size={20} fill={favorites.includes(e.id)?'currentColor':'none'}/></button>;
- // Zender als plaatje; bij alleen een rechtenhouder staat dat erbij.
- const zender=(e:Event)=>{if(e.status==='cancelled')return <span className="zender geen">Geannuleerd</span>;if(!e.broadcast)return <span className="zender geen">Kijkinfo volgt</span>;const w=watch(e);return <span className="zender"><b>{w.replace(' (rechtenhouder)','')}</b></span>};
- const opRechten=(e:Event)=>e.status!=='cancelled'&&!!e.broadcast&&watch(e).includes('(rechtenhouder)');
+ // Zender als plaatje: alleen de naam van de zender.
+ const zender=(e:Event)=>{if(e.status==='cancelled')return <span className="zender geen">Geannuleerd</span>;if(!e.broadcast)return <span className="zender geen">Kijkinfo volgt</span>;return <span className="zender"><b>{watch(e)}</b></span>};
+ const opRechten=(e:Event)=>e.status!=='cancelled'&&!!e.broadcast&&opRechtenBasis(e);
  const kinderen=(m:Event)=>m.start===m.end||m.iso?[]:sortEvents(events.filter(c=>c.id!==m.id&&c.sport===m.sport&&!!c.iso&&c.start>=m.start&&c.start<=m.end&&c.title.startsWith(m.title)));
  const dagNaam=(d:string)=>d===today?'vandaag':d===addDays(today,1)?'morgen':d<today?'geweest':label(d,{day:'numeric',month:'short'});
  // Wat we over een evenement weten, met bron. Wat niet is nagekeken staat er als zodanig.
