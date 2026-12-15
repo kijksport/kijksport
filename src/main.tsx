@@ -35,7 +35,7 @@ const makers=[
  {naam:'ChatGPT',rol:'Sparringpartner: ideeën, opzet en meedenken over de vormgeving.',icoon:MessagesSquare,ios:'https://apps.apple.com/app/id6448311069',android:'https://play.google.com/store/apps/details?id=com.openai.chatgpt',web:'https://chatgpt.com'},
  {naam:'Claude',rol:'Bouwer: code, banen tekenen, bronnen nalopen en testen.',icoon:Sparkles,ios:'https://apps.apple.com/app/id6473753684',android:'https://claude.ai',web:'https://claude.ai'},
  {naam:'Doc',rol:'Tester: loopt de app na zoals een gebruiker en meldt wat niet werkt. Een dot, de agent van OpenAI.',icoon:ClipboardCheck,ios:'https://openai.com/index/introducing-dots/',android:'https://openai.com/index/introducing-dots/',web:'https://openai.com/index/introducing-dots/'},
- {naam:'Roma',rol:'Werkbank: de gedeelde takenlijst waarin Marco en de AI\'s werk overdragen en bijhouden.',icoon:ListChecks,ios:'https://roma.app',android:'https://roma.app',web:'https://roma.app'},
+ {naam:'Roma',rol:'Werkbank: de gedeelde takenlijst waarin Marco en de AI\'s werk overdragen en bijhouden.',icoon:ListChecks,ios:'https://apps.apple.com/app/id6762153252',android:'https://roma.app',web:'https://roma.app'},
 ].map(m=>({...m,url:platform==='ios'?m.ios:platform==='android'?m.android:m.web,winkel:platform==='ios'&&m.ios.includes('apps.apple')?'App Store':platform==='android'&&m.android.includes('play.google')?'Google Play':''}));
 /** Sporten waarbij de tekening standaard aan staat. */
 const metVeld=[...motorsport,'darts','figure','hockey'];

@@ -257,7 +257,7 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 ## 15 december 2026: colofon (1.9.5, live)
 
-- Op verzoek van de maker direct live: in het colofon ook Doc (dot-agent van OpenAI, tester) en Roma (gedeelde takenlijst). Links naar de website van OpenAI over dots en naar roma.app. Cachenaam `speelveld-v39`.
+- Op verzoek van de maker direct live: in het colofon ook Doc (dot-agent van OpenAI, tester) en Roma (gedeelde takenlijst). Links naar de website van OpenAI over dots en naar roma.app. Cachenaam `speelveld-v39`. Daarna App Store-link van Roma (id6762153252, aangeleverd door de maker), cachenaam `speelveld-v40`.
 
 ## Live 13 december 2026: KijkSport 1.9.5
 
