@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 15 december 2026: KijkSport 1.9.7
+
+- 1.9.7 live voor de testers (akkoord van de maker, 15 dec). Alleen snelheid; geen wijziging in kalender of schermen. Cachenaam `speelveld-v42`.
+
 ## KijkSport 1.9.7 (test, 15 dec): sneller openen
 
 - Service worker (`public/sw.js`, cachenaam `speelveld-v42`): bestanden in `assets/` (unieke naam per versie) komen direct uit de cache, zonder netwerkvraag. De startpagina komt nog steeds eerst van het netwerk (altijd de nieuwste versie), met navigation preload; hangt het netwerk langer dan 3 seconden, dan opent de bewaarde versie en wordt de nieuwe op de achtergrond bewaard.
