@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {opslag,kanaal} from './kanaal';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
-import {Bell,Bookmark,CalendarDays,Check,ChevronDown,ChevronLeft,Copy,ChevronRight,Download,ExternalLink,Info,MessagesSquare,Moon,Pause,Play,Search,Settings2,ShieldCheck,SlidersHorizontal,Sparkles,Sun,Tv,Upload,X} from 'lucide-react';
+import {Bell,Bookmark,CalendarDays,Check,ChevronDown,ChevronLeft,Copy,ChevronRight,Download,ExternalLink,Info,ClipboardCheck,ListChecks,MessagesSquare,Moon,Pause,Play,Search,Settings2,ShieldCheck,SlidersHorizontal,Sparkles,Sun,Tv,Upload,X} from 'lucide-react';
 import QRCode from 'qrcode';
 import '@fontsource-variable/bricolage-grotesque/wdth.css';
 import {kalender as raw} from './kalender';
@@ -34,7 +34,9 @@ const platform=typeof navigator==='undefined'?'web':/iPhone|iPad|iPod/.test(navi
 const makers=[
  {naam:'ChatGPT',rol:'Sparringpartner: ideeën, opzet en meedenken over de vormgeving.',icoon:MessagesSquare,ios:'https://apps.apple.com/app/id6448311069',android:'https://play.google.com/store/apps/details?id=com.openai.chatgpt',web:'https://chatgpt.com'},
  {naam:'Claude',rol:'Bouwer: code, banen tekenen, bronnen nalopen en testen.',icoon:Sparkles,ios:'https://apps.apple.com/app/id6473753684',android:'https://claude.ai',web:'https://claude.ai'},
-].map(m=>({...m,url:platform==='ios'?m.ios:platform==='android'?m.android:m.web,winkel:platform==='ios'?'App Store':platform==='android'&&m.android.includes('play.google')?'Google Play':''}));
+ {naam:'Doc',rol:'Tester: loopt de app na zoals een gebruiker en meldt wat niet werkt. Een dot, de agent van OpenAI.',icoon:ClipboardCheck,ios:'https://openai.com/index/introducing-dots/',android:'https://openai.com/index/introducing-dots/',web:'https://openai.com/index/introducing-dots/'},
+ {naam:'Roma',rol:'Werkbank: de gedeelde takenlijst waarin Marco en de AI\'s werk overdragen en bijhouden.',icoon:ListChecks,ios:'https://roma.app',android:'https://roma.app',web:'https://roma.app'},
+].map(m=>({...m,url:platform==='ios'?m.ios:platform==='android'?m.android:m.web,winkel:platform==='ios'&&m.ios.includes('apps.apple')?'App Store':platform==='android'&&m.android.includes('play.google')?'Google Play':''}));
 /** Sporten waarbij de tekening standaard aan staat. */
 const metVeld=[...motorsport,'darts','figure','hockey'];
 const dagenTussen=(a:string,b:string)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5);
@@ -336,7 +338,7 @@ function App(){
   <details className="hulp"><summary><h3>Over de gegevens</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>KijkSport bevat {events.length} evenementen. Het is een selectie, geen complete tv-gids. Bij elk evenement staan de status en de laatste controledatum.</p><p>Velden, banen en het bord zijn getekend op de gangbare maten. Circuits staan met het noorden boven, of een kwartslag gedraaid als ze lang en smal zijn; het kompas wijst dan naar rechts. De vlag van het land staat erachter, ook bij MotoGP en WEC; hoe goed je hem ziet, stel je in bij Weergave in Sporten.</p><p>Bij ieder evenement staat een link naar de officiële bron.</p><p><a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">Wikidata-licentie</a>, <a href="https://github.com/openfootball/football.json#license" target="_blank" rel="noreferrer">OpenFootball</a>, <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noreferrer">baanvormen (MIT)</a></p></div></details>
   <details className="hulp"><summary><h3>Privacy</h3><ChevronDown size={18} aria-hidden="true"/></summary><div><p>Geen trackers, advertenties of accounts. Voorkeuren en de kijklijst staan alleen op dit toestel.</p></div></details>
   <section className="maker" aria-labelledby="maker-titel"><h3 id="maker-titel">Colofon</h3>
-   <p className="maker-lead">KijkSport is gemaakt door een team van drie: één sportliefhebber en twee AI's.</p>
+   <p className="maker-lead">KijkSport is gemaakt door één sportliefhebber en drie AI's, die samenwerken in Roma.</p>
    <ul className="makers">
     <li><span className="maker-teken mens" aria-hidden="true">M</span><span><b>Marco</b><small>Bedenker, scheidsrechter en eindredacteur. Kiest wat erin komt en fluit af wat niet klopt.</small></span></li>
     {makers.map(m=><li key={m.naam}><span className="maker-teken" aria-hidden="true"><m.icoon size={18}/></span><span><b>{m.naam}</b><small>{m.rol}</small></span><a className="maker-link" href={m.url} target="_blank" rel="noreferrer" aria-label={'Open '+m.naam+(m.winkel?' in de '+m.winkel:'')}>{m.winkel||'Website'}<ExternalLink size={13}/></a></li>)}

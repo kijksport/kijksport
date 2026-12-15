@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## 15 december 2026: colofon (1.9.5, live)
+
+- Op verzoek van de maker direct live: in het colofon ook Doc (dot-agent van OpenAI, tester) en Roma (gedeelde takenlijst). Links naar de website van OpenAI over dots en naar roma.app. Cachenaam `speelveld-v39`.
+
 ## Live 13 december 2026: KijkSport 1.9.5
 
 - 1.9.5 live voor de testers (akkoord van de maker, 13 dec; functionele smoketest in desktop-Chrome: GO). De proefkalender (24 uur van Daytona) staat nu in `src/data.json`; het EK veldlopen is daaruit verwijderd; `src/data-proef.json` is weer leeg.
