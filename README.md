@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 15 december 2026: KijkSport 1.9.6
+
+- 1.9.6 live voor de testers (akkoord van de maker, 15 dec). De WK-dartssessies staan nu in `src/data.json`; `src/data-proef.json` is weer leeg.
+
 ## KijkSport 1.9.6 (test, 15 dec)
 
 - Uitgelicht: is er vandaag niets meer met een tijd, dan het eerstvolgende moment van een volgende dag met uitzending, en pas daarna een toernooi van vandaag zonder tijd. Voorkomt dat Uitgelicht hetzelfde toont als de bovenkant van Vandaag.
