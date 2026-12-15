@@ -191,6 +191,7 @@ function Dartbord({play,mini}:S){const cx=200,cy=150;
  <g fill="none" stroke="#b9b3a6" strokeWidth=".5">{[100,95.3,62.9,58.2,9.4].map(r=><circle key={r} cx={cx} cy={cy} r={r}/>)}</g>
  <circle cx={cx} cy={cy} r="9.4" fill="#2f9a5a"/><circle cx={cx} cy={cy} r="3.7" fill="#d8402f"/>
  <Pijlen cx={cx} cy={cy} k={1} play={play} schaal={mini?1.1:1.5}/>
+ {!mini&&<Honderdtachtig x={367} y={150} grootte={30} play={play}/>}
 </>}
 
 function Wielrennen({play}:S){const weg='M-20 232C60 236 82 176 150 170S236 214 292 150S330 74 420 62';
@@ -455,12 +456,21 @@ function Pijl({hoek}:{hoek:number}){return <g>
  <path d="M50 0L62 -15H88L79 0L88 15H62Z" fill="#15161a" stroke="#ff3d4f" strokeWidth="1.2" strokeLinejoin="round"/>
  <g transform={`translate(70 0) rotate(${-hoek})`}><LogoKlein r={7.5}/></g>
 </g>}
+/**
+ * "180" zoals op tv, zodra de derde pijl in het bord zit (zelfde ritme van 8 s als Pijlen: derde pijl op 3,0 s,
+ * de eerste verdwijnt vanaf 6,72 s). Zonder beweging staat de tekst er gewoon.
+ */
+function Honderdtachtig({x,y,grootte,play}:{x:number;y:number;grootte:number;play:boolean}){
+ const t=<text textAnchor="middle" fontSize={grootte} fontWeight="800" fill="#ff3d4f" fontFamily="Bricolage Grotesque Variable, sans-serif" letterSpacing="1" dy={grootte*.35}>180</text>;
+ return <g transform={`translate(${x} ${y})`}>{play?<g opacity="0">
+  <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.374;.39;.82;.85;1" dur="8s" repeatCount="indefinite"/>
+  <animateTransform attributeName="transform" type="scale" values="1.25;1.25;1;1" keyTimes="0;.374;.41;1" dur="8s" repeatCount="indefinite"/>{t}</g>:t}</g>;
+}
 /** Drie pijlen met het logo op de flights. Ze vliegen een voor een in de triple 20 van een bord met middelpunt cx,cy en schaal k. */
 function Pijlen({cx,cy,k,play,schaal=1.28}:{cx:number;cy:number;k:number;play:boolean;schaal?:number}){
  const pijlen:[number,number,number][]=[[cx-6*k,cy-59*k,112],[cx+6*k,cy-61*k,96],[cx,cy-56*k,134]],dur=8;
  return <>
   {pijlen.map(([x,y,h],i)=>{const b=(i*1.1).toFixed(2)+'s';return <g key={i} transform={`translate(${x} ${y}) rotate(${h})`}>
-   {play&&<circle r="0" fill="none" stroke="#fff" strokeWidth="1.5" opacity="0"><animate attributeName="r" values="0;0;2;18;18" keyTimes="0;.099;.1;.2;1" dur={dur+'s'} begin={b} repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;.099;.1;.2;1" dur={dur+'s'} begin={b} repeatCount="indefinite"/></circle>}
    <g opacity={play?0:1}>
     {play&&<><animateTransform attributeName="transform" type="translate" values="150 0;0 0;0 0" keyTimes="0;.1;1" calcMode="spline" keySplines=".5 0 1 1;0 0 1 1" dur={dur+'s'} begin={b} repeatCount="indefinite" additive="sum"/>
      <animateTransform attributeName="transform" type="scale" values="1.5;1;1" keyTimes="0;.1;1" dur={dur+'s'} begin={b} repeatCount="indefinite" additive="sum"/>
@@ -471,18 +481,20 @@ function Pijlen({cx,cy,k,play,schaal=1.28}:{cx:number;cy:number;k:number;play:bo
 }
 /**
  * Dartbord in de hoek van een kaart. De pijlen vliegen een voor een in de triple 20, steken stil
- * en verdwijnen weer. Zonder beweging steken ze stil in het bord.
+ * en verdwijnen weer. Met drie pijlen in het bord verschijnt "180" onder het bord (rechts is de kaart te smal).
+ * Zonder beweging steken ze stil in het bord.
  */
 export function DartsHoek({play}:{play:boolean}){
  const ref=useRef<SVGSVGElement>(null),cx=130,cy=112,k=.8;
  useEffect(()=>{const el=ref.current;if(!el||!play||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(([x])=>{try{x.isIntersecting?el.unpauseAnimations():el.pauseAnimations()}catch{/* geen SMIL */}});io.observe(el);return()=>io.disconnect()},[play]);
  const wig=(i:number,r1:number,r2:number)=>{const a0=(-99+i*18)*Math.PI/180,a1=(-81+i*18)*Math.PI/180,P=(r:number,a:number)=>(cx+r*k*Math.cos(a)).toFixed(1)+' '+(cy+r*k*Math.sin(a)).toFixed(1);return `M${P(r1,a0)}L${P(r2,a0)}A${r2*k} ${r2*k} 0 0 1 ${P(r2,a1)}L${P(r1,a1)}A${r1*k} ${r1*k} 0 0 0 ${P(r1,a0)}Z`};
-  return <svg ref={ref} className="darts-hoek" viewBox="0 0 230 230" aria-hidden="true" focusable="false">
+  return <svg ref={ref} className="darts-hoek" viewBox="0 0 230 264" aria-hidden="true" focusable="false">
   <circle cx={cx} cy={cy+3} r={134*k} fill="#000" opacity=".25"/><circle cx={cx} cy={cy} r={133*k} fill="#131110"/>
   {nummers.map((n,i)=>{const zwart=i%2===0,ring=zwart?'#d8402f':'#2f9a5a',vlak=zwart?'#1a1716':'#eadfc4';return <g key={n}><path d={wig(i,9.4,100)} fill={vlak}/><path d={wig(i,95.3,100)} fill={ring}/><path d={wig(i,58.2,62.9)} fill={ring}/>
    <text x={cx+116*k*Math.sin(i*18*Math.PI/180)} y={cy-116*k*Math.cos(i*18*Math.PI/180)+4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#eadfc4">{n}</text></g>})}
   <g fill="none" stroke="#b9b3a6" strokeWidth=".5">{[100,95.3,62.9,58.2,9.4].map(r=><circle key={r} cx={cx} cy={cy} r={r*k}/>)}</g>
   <circle cx={cx} cy={cy} r={9.4*k} fill="#2f9a5a"/><circle cx={cx} cy={cy} r={3.7*k} fill="#d8402f"/>
   <Pijlen cx={cx} cy={cy} k={k} play={play}/>
+  <Honderdtachtig x={118} y={244} grootte={26} play={play}/>
  </svg>;
 }

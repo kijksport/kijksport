@@ -4,7 +4,7 @@
 // - Bestanden in assets/ hebben een unieke naam per versie en veranderen nooit: die komen direct uit de cache, zonder netwerkvraag.
 // - De startpagina blijft eerst van het netwerk komen (zo opent altijd de nieuwste versie), maar het ophalen begint al
 //   terwijl de service worker opstart (navigation preload). Bij een traag of hangend netwerk opent na 3 seconden de bewaarde versie.
-const CACHE='speelveld-v42';
+const CACHE='speelveld-v43';
 const BASE=self.registration.scope;
 const WACHT=3000;
 // Bij installatie: de startpagina plus de scripts en stijlen waar die naar verwijst, zodat de app meteen offline opent.

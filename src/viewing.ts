@@ -8,12 +8,14 @@ type Option={provider:string;url:string;basis?:string;note?:string};
 const metOnderliggend=(selected:string[])=>selected.includes('hbosport')&&!selected.includes('hbo')?[...selected,'hbo']:selected;
 /** Alle kijkmogelijkheden van een evenement: de hoofdzender plus eventuele alternatieven. */
 export function viewingOptions(e:Event):Option[]{return e.broadcast?[e.broadcast,...(e.broadcast.alt||[])]:[]}
-/** Leesbare regel, met de diensten die je zelf hebt geselecteerd vooraan. */
+/** Leesbare regel, met de diensten die je zelf hebt geselecteerd vooraan. Alleen zendernamen (1.9.8: zonder "(rechtenhouder)"). */
 export function providerLine(e:Event,selected:string[]=[]):string{
  selected=metOnderliggend(selected);
  const o=viewingOptions(e).map(x=>({...x,mine:selected.includes(names[x.provider])}));
- return o.sort((a,b)=>Number(b.mine)-Number(a.mine)).map(x=>x.provider+(x.basis==='rechten'?' (rechtenhouder)':'')).join(' of ');
+ return o.sort((a,b)=>Number(b.mine)-Number(a.mine)).map(x=>x.provider).join(' of ');
 }
+/** Berust een kijkmogelijkheid alleen op de uitzendrechten (uitzending zelf niet nagekeken)? */
+export const opRechtenBasis=(e:Event)=>viewingOptions(e).some(x=>x.basis==='rechten');
 export function viewingAccess(e:Event,selected:string[],configured:boolean):Access{selected=metOnderliggend(selected);const o=viewingOptions(e);if(!o.length)return'unknown';if(!configured)return'unset';const ids=o.map(x=>names[x.provider]).filter(Boolean);if(!ids.length)return'unknown';return ids.some(id=>selected.includes(id))?'available':'other'}
 
 export type TvRow={sport:string;next:Event|null;tv:Event|null};
