@@ -255,6 +255,13 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.7 (test, 15 dec): sneller openen
+
+- Service worker (`public/sw.js`, cachenaam `speelveld-v42`): bestanden in `assets/` (unieke naam per versie) komen direct uit de cache, zonder netwerkvraag. De startpagina komt nog steeds eerst van het netwerk (altijd de nieuwste versie), met navigation preload; hangt het netwerk langer dan 3 seconden, dan opent de bewaarde versie en wordt de nieuwe op de achtergrond bewaard.
+- `src/core.ts`: datumopmaak (`Intl.DateTimeFormat`) en vergelijker (`Intl.Collator`) worden één keer aangemaakt in plaats van bij elke datum (`opmaak`). Uitkomsten ongewijzigd.
+- QR-code-bibliotheek wordt pas geladen bij "Toon QR-code" (aparte chunk van ca. 26 kB), zodat het startscript kleiner is.
+- Meting lokaal (Chrome, telefoonformaat): opnieuw openen met 150 ms netwerkvertraging van ca. 470 naar 320 ms tot eerste beeld, met 800 ms vertraging van ca. 1,8 naar 1,0 s, bij een hangend netwerk van ruim 12 naar ruim 3 s. Rekenwerk van het startscherm (component `App`) ca. 35% lager (CPU 4x vertraagd). Schermen pixel-gelijk aan 1.9.6.
+
 ## Live 15 december 2026: KijkSport 1.9.6
 
 - 1.9.6 live voor de testers (akkoord van de maker, 15 dec). De WK-dartssessies staan nu in `src/data.json`; `src/data-proef.json` is weer leeg.
