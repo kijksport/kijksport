@@ -1,1 +1,553 @@
-{"sports":[],"events":[]}
+{
+ "sports": [],
+ "events": [
+  {
+   "id": "darts26-wk-1215",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, dinsdag middag",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-15T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Alexander Merkx.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1215-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, dinsdag avond",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-15T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1216",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, woensdag middag",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-16T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Kevin Doets.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1216-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, woensdag avond",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-16T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Raymond van Barneveld.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1217",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, donderdag middag",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-17T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Stef Kosters, Dirk van Duijvenbode.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1217-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, donderdag avond",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-17T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Jermaine Wattimena.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1218",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, vrijdag middag",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-18T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1218-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, vrijdag avond",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-18T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Michael van Gerwen.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1219",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, zaterdag middag",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-19T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Richard Veenstra, Danny Noppert.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1219-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, zaterdag avond",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Eerste ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-19T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15",
+   "nl": {
+    "text": "Nederlanders in actie: Jimmy van Schie.",
+    "source": "https://pouletips.nl/wk-darts/schema/",
+    "label": "Speelschema eerste ronde",
+    "checked": "2026-12-14"
+   }
+  },
+  {
+   "id": "darts26-wk-1220",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, zondag middag",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-20T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1220-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, zondag avond",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-20T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1221",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, maandag middag",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-21T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1221-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, maandag avond",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-21T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1222",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, dinsdag middag",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-22T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1222-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, dinsdag avond",
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-22T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1223",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, woensdag middag",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-23T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1223-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, woensdag avond",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Tweede ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-23T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV, Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1228",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, maandag middag",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Derde ronde. Middagsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-28T12:30:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "darts26-wk-1228-avond",
+   "sport": "darts",
+   "title": "WK Darts 2026/2027, maandag avond",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "source": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+   "desc": "Derde ronde. Avondsessie. De tijd is het begin van de sessie, niet van een bepaalde partij. Partijen volgen.",
+   "venue": "Alexandra Palace, Londen",
+   "highlight": false,
+   "iso": "2026-12-28T19:00:00.000Z",
+   "tags": [
+    "all"
+   ],
+   "status": "time",
+   "checked": "2026-12-14",
+   "broadcast": {
+    "provider": "Viaplay",
+    "url": "https://www.ziggo.nl/entertainment/sport/darts/wk-darts/programma",
+    "checked": "2026-12-14",
+    "basis": "gids",
+    "note": "Op Viaplay TV+ en in de Viaplay-app."
+   },
+   "updated": "2026-12-15"
+  }
+ ]
+}

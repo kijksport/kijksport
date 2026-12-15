@@ -255,6 +255,11 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## KijkSport 1.9.6 (test, 15 dec)
+
+- Uitgelicht: is er vandaag niets meer met een tijd, dan het eerstvolgende moment van een volgende dag met uitzending, en pas daarna een toernooi van vandaag zonder tijd. Voorkomt dat Uitgelicht hetzelfde toont als de bovenkant van Vandaag.
+- WK darts: vanaf 15 dec per speeldag een middag- en een avondsessie (`darts26-wk-MMDD` wordt `…, <dag> middag`; nieuw `darts26-wk-MMDD-avond`, 19.00 UTC). Bron: dezelfde Ziggo-programmapagina als de bestaande dagen; Nederlanders per sessie gesplitst. Staat in `src/data-proef.json`. Cachenaam `speelveld-v41`.
+
 ## 15 december 2026: colofon (1.9.5, live)
 
 - Op verzoek van de maker direct live: in het colofon ook Doc (dot-agent van OpenAI, tester) en Roma (gedeelde takenlijst). Links naar de website van OpenAI over dots en naar roma.app. Cachenaam `speelveld-v39`. Daarna App Store-link van Roma (id6762153252, aangeleverd door de maker), cachenaam `speelveld-v40`.
