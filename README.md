@@ -255,6 +255,10 @@ Preview als één bestand bouwen: `PREVIEW=1 npx vite build` zet lettertypen inl
 
 - 1.8.2 live voor de testers (akkoord van de maker).
 
+## Live 15 december 2026: KijkSport 1.9.8
+
+- 1.9.8 live voor de testers (akkoord van de maker, 15 dec). Alleen weergave; geen wijziging in de kalender. Cachenaam `speelveld-v43`.
+
 ## KijkSport 1.9.8 (test, 15 dec): zendernaam en darts-180
 
 - Zenderregel (`providerLine` in `src/viewing.ts`): alleen zendernamen, zonder "(rechtenhouder)". De uitleg dat een zender alleen op de uitzendrechten berust, blijft bij de details en de kaart staan (`opRechtenBasis`).
