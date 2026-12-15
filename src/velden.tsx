@@ -182,16 +182,17 @@ function Shorttrack({play}:S){const x1=119.2,x2=280.8,r=44.8,kleur=['#e33e3e','#
 const nummers=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 function Dartbord({play,mini}:S){const cx=200,cy=150;
  const wig=(i:number,r1:number,r2:number)=>{const a0=(-99+i*18)*Math.PI/180,a1=(-81+i*18)*Math.PI/180,P=(r:number,a:number)=>(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);return `M${P(r1,a0)}L${P(r2,a0)}A${r2} ${r2} 0 0 1 ${P(r2,a1)}L${P(r1,a1)}A${r1} ${r1} 0 0 0 ${P(r1,a0)}Z`};
+ // In de kleine tegel staat het bord iets kleiner en hoger, zodat "180" eronder past.
  return <>
- <rect width="400" height="300" fill="#201c1a"/><circle cx={cx} cy={cy} r="133" fill="#131110"/>
+ <rect width="400" height="300" fill="#201c1a"/><g transform={mini?`translate(${cx} 128) scale(.86) translate(${-cx} ${-cy})`:undefined}><circle cx={cx} cy={cy} r="133" fill="#131110"/>
  {nummers.map((n,i)=>{const zwart=i%2===0,ring=zwart?'#d8402f':'#2f9a5a',vlak=zwart?'#1a1716':'#eadfc4';return <g key={n}>
   <path d={wig(i,9.4,100)} fill={vlak}/><path d={wig(i,95.3,100)} fill={ring}/><path d={wig(i,58.2,62.9)} fill={ring}/>
   {!mini&&<text x={cx+116*Math.sin(i*18*Math.PI/180)} y={cy-116*Math.cos(i*18*Math.PI/180)+4.6} textAnchor="middle" fontSize="13" fontWeight="700" fill="#eadfc4">{n}</text>}
  </g>})}
  <g fill="none" stroke="#b9b3a6" strokeWidth=".5">{[100,95.3,62.9,58.2,9.4].map(r=><circle key={r} cx={cx} cy={cy} r={r}/>)}</g>
  <circle cx={cx} cy={cy} r="9.4" fill="#2f9a5a"/><circle cx={cx} cy={cy} r="3.7" fill="#d8402f"/>
- <Pijlen cx={cx} cy={cy} k={1} play={play} schaal={mini?1.1:1.5}/>
- {!mini&&<Honderdtachtig x={367} y={150} grootte={30} play={play}/>}
+ <Pijlen cx={cx} cy={cy} k={1} play={play} schaal={mini?1.1:1.5}/></g>
+ {mini?<Honderdtachtig x={cx} y={273} grootte={28} play={play}/>:<Honderdtachtig x={367} y={150} grootte={30} play={play}/>}
 </>}
 
 function Wielrennen({play}:S){const weg='M-20 232C60 236 82 176 150 170S236 214 292 150S330 74 420 62';
