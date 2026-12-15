@@ -8,6 +8,9 @@ import packageInfo from '../package.json';
 type Punt={icoon:LucideIcon;kleur:string;titel:string;tekst:string};
 /** Nieuwste versie bovenaan. Houd het kort: hoogstens vier punten per versie, in gewone woorden. */
 export const versies:{versie:string;punten:Punt[]}[]=[
+ {versie:'1.9.6',punten:[
+  {icoon:Target,kleur:'var(--rood)',titel:'Uitgelicht kijkt vooruit',tekst:'Is er vandaag niets meer op tv, dan zie je bij Uitgelicht wat er daarna komt. Zo staat er niet twee keer hetzelfde bovenaan.'},
+  {icoon:CalendarClock,kleur:'var(--focus)',titel:'WK darts: middag en avond apart',tekst:'Elke speeldag heeft nu twee momenten: de middagsessie en de avondsessie om 20.00 uur, elk met de Nederlanders die dan spelen.'}]},
  {versie:'1.9.5',punten:[
   {icoon:CalendarClock,kleur:'var(--focus)',titel:'Vandaag op volgorde van uitzending',tekst:'Toernooien staan nu op de tijd van hun uitzending van die dag. Wat al bezig is, staat dus boven wat later begint.'},
   {icoon:Target,kleur:'var(--rood)',titel:'Uitgelicht: wat nu op tv is',tekst:'Is er iets bezig met een uitzending, dan staat dat bij Uitgelicht. Daarna komt pas het eerstvolgende moment.'},
